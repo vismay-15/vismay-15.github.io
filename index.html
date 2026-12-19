@@ -276,6 +276,108 @@ nav{
 .tl-role{font-size:0.85rem;font-weight:600;color:var(--ink);margin-bottom:2px;}
 .tl-org{font-size:0.75rem;color:var(--teal);font-weight:500;margin-bottom:4px;}
 .tl-desc{font-size:0.72rem;color:var(--ink-light);line-height:1.55;}
+/* ── ABOUT: interactive ── */
+.about-lead{font-size:1rem;line-height:1.8;color:var(--ink-mid);font-weight:300;margin-bottom:22px;}
+.about-lead strong{color:var(--ink);font-weight:600;}
+.hats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border-mid);background:var(--white);border-radius:999px;padding:4px;gap:2px;position:relative;}
+.hats button{font:inherit;font-size:0.8rem;font-weight:500;letter-spacing:0.3px;border:0;background:transparent;color:var(--ink-mid);padding:10px 6px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s;}
+.hats button:hover{color:var(--teal);}
+.hats button[aria-selected="true"]{background:var(--teal);color:var(--white);}
+.hats button:focus-visible,.ex-cell:focus-visible,.tl-filters button:focus-visible,.tl-head:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.hat-panel{margin-top:18px;background:var(--white);border:1px solid var(--border);border-top:3px solid var(--teal);padding:22px 24px 20px;animation:hatIn .45s ease both;}
+@keyframes hatIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.hat-panel p{font-size:0.92rem;line-height:1.8;color:var(--ink-mid);font-weight:300;margin:0 0 18px;}
+.hat-panel p strong{color:var(--ink);font-weight:600;}
+.hat-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid var(--border);padding-top:16px;}
+.hat-stats>div{display:flex;flex-direction:column;gap:4px;}
+.hs-n{font-family:'Playfair Display',serif;font-size:1.75rem;line-height:1.05;color:var(--teal);font-variant-numeric:tabular-nums;}
+.hs-l{font-size:0.7rem;line-height:1.4;color:var(--ink-light);}
+.hat-link{display:inline-block;margin-top:16px;font-size:0.78rem;font-weight:600;color:var(--teal);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;}
+.hat-link span{display:inline-block;transition:transform .2s;}
+.hat-link:hover span{transform:translateX(4px);}
+.creds{margin-top:28px;}
+.creds-lbl{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-light);margin-bottom:10px;}
+.creds-row{display:flex;flex-wrap:wrap;gap:6px;}
+.cred{font-size:0.72rem;padding:6px 11px;border:1px solid var(--border-mid);border-radius:999px;background:var(--white);color:var(--ink-mid);}
+.cred--edu{border-color:var(--teal);color:var(--teal);background:var(--teal-light);}
+.cred--wip{border-style:dashed;color:var(--amber);border-color:var(--amber);background:var(--amber-light);}
+.creds-more{display:inline-block;margin-top:10px;font-size:0.72rem;color:var(--teal);font-weight:600;text-decoration:none;}
+.skills-pick{margin-top:26px;}
+.skills-pick .expertise-cells{margin-top:0;}
+button.ex-cell{font:inherit;font-size:0.78rem;text-align:left;border:0;cursor:pointer;transition:background .2s,color .2s;}
+button.ex-cell:hover{background:var(--teal-light);}
+button.ex-cell[aria-pressed="true"]{background:var(--teal);color:var(--white);}
+button.ex-cell[aria-pressed="true"]::before{color:var(--white);}
+
+/* career at a glance */
+.career-glance{background:var(--white);border:1px solid var(--border);padding:16px 18px 10px;margin-bottom:18px;}
+.cg-head{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-mid);margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;}
+.cg-head span{color:var(--ink-light);letter-spacing:1px;text-transform:none;}
+.cg-lane{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:8px;height:22px;}
+.cg-lane+.cg-lane{margin-top:6px;}
+.cg-name{font-size:0.66rem;color:var(--ink-light);}
+.cg-track{position:relative;height:12px;background:var(--surface);border-radius:6px;}
+.cg-bar{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--c);transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .25s;transition-delay:calc(var(--i)*90ms),0s;}
+.career-glance.in .cg-bar,.about-right.in .cg-bar{transform:scaleX(1);}
+.cg-bar.is-now::after{content:'';position:absolute;right:-3px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:aboutPulse 2s infinite;}
+.cg-bar.is-dim{opacity:.18;}
+.cg-axis{display:flex;justify-content:space-between;margin:8px 0 0 82px;font-family:'DM Mono',monospace;font-size:0.55rem;color:var(--ink-light);}
+.t-industry{--c:var(--amber);}
+.t-teaching{--c:var(--teal);}
+.t-research{--c:#2a62a8;}
+.t-study{--c:var(--slate-mid);}
+@keyframes aboutPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent);}70%{box-shadow:0 0 0 8px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
+
+/* filters */
+.tl-filters{display:flex;flex-wrap:wrap;gap:6px;}
+.tl-filters button{font:inherit;font-size:0.74rem;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--border-mid);border-radius:999px;background:var(--white);color:var(--ink-mid);cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
+.tl-filters button i{width:8px;height:8px;border-radius:50%;background:var(--c);}
+.tl-filters button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink);}
+.tl-note{font-size:0.72rem;color:var(--ink-light);margin:10px 0 4px;min-height:1.2em;}
+
+/* timeline */
+.timeline{position:relative;}
+.tl-fill{position:absolute;left:78px;top:0;bottom:0;width:2px;background:var(--teal);transform-origin:top;transform:scaleY(var(--p,0));z-index:1;pointer-events:none;}
+.tl-item{transition:opacity .3s;}
+.tl-item[data-type="industry"]{--c:var(--amber);}
+.tl-item[data-type="teaching"]{--c:var(--teal);}
+.tl-item[data-type="research"]{--c:#2a62a8;}
+.tl-item[data-type="study"]{--c:var(--slate-mid);}
+.tl-item .tl-yr{color:var(--c);}
+.tl-item .tl-yr::after{border-color:var(--c);z-index:2;}
+.tl-item.is-now .tl-yr::after{background:var(--c);animation:aboutPulse 2s infinite;}
+.tl-item.is-open .tl-yr::after{background:var(--c);}
+.tl-item[hidden]{display:none;}
+.tl-item.is-dim{opacity:.35;}
+.tl-item.is-hit .tl-content{background:linear-gradient(90deg,var(--teal-light),transparent);}
+.tl-content{padding:0;}
+.tl-head{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;padding:16px 28px 16px 20px;cursor:pointer;position:relative;}
+.tl-head::after{content:'+';position:absolute;right:6px;top:15px;font-size:1rem;color:var(--ink-light);transition:transform .25s;}
+.tl-item.is-open .tl-head::after{transform:rotate(45deg);color:var(--c);}
+.tl-head:hover .tl-role{color:var(--teal);}
+.tl-role,.tl-org{display:block;}
+.tl-more{padding:0 20px 16px;animation:hatIn .35s ease both;}
+.tl-more .tl-desc a{color:var(--teal);font-weight:600;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.tl-tags span{font-size:0.66rem;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,white);color:var(--c);font-weight:600;}
+.tl-item:not(.is-open) .tl-more{display:none;}
+.tl-more .tl-desc{font-size:0.76rem;}
+
+@media(max-width:900px){
+  .hats button{font-size:0.74rem;padding:9px 2px;}
+  .hat-panel{padding:18px 16px;}
+  .hat-stats{gap:10px;}
+  .hs-n{font-size:1.35rem;}
+  .tl-item{grid-template-columns:64px 1fr;}
+  .tl-fill{left:62px;}
+  .cg-lane{grid-template-columns:58px 1fr;}
+  .cg-axis{margin-left:66px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .hat-panel,.tl-item.is-now .tl-yr::after,.cg-bar.is-now::after{animation:none;}
+  .cg-bar{transition:none;transform:scaleX(1);}
+  .tl-fill{display:none;}
+}
 
 /* ── GUIDANCE / SERVICES ── */
 #services{background:var(--white);}
@@ -621,7 +723,7 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
   <div class="hero-right">
       <img src="./images/profile-image.jpeg" alt="Vismay Loliyaniya" class="photo-placeholder">
     <div class="rp-name">Vismay Loliyaniya</div>
-    <div class="rp-title">Lecturer · Programme Manager · Researcher</div>
+    <div class="rp-title">Civil Engineer · Lecturer · Researcher</div>
     <div class="stats-grid">
       <div class="stat-cell">
         <div class="stat-num">10+</div>
@@ -662,83 +764,203 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
     <div class="section-eyebrow reveal">Background</div>
     <h2 class="section-h2 reveal">Engineer. Educator.<br><em>Mentor.</em></h2>
     <div class="about-grid">
-      <div class="about-body reveal">
-        <p>I am a <strong>Civil Engineer, Construction Manager, and Academic</strong> with 10 years of experience spanning infrastructure delivery, higher education, and digital learning. I hold an <strong>MSc in Civil Engineering with Distinction</strong> from the University of West London and a <strong>BE Civil Engineering with Merit</strong> from Gujarat Technological University.</p>
-        <p>Currently serving as <strong>Lecturer in Engineering at the University of East London</strong> through Malvern International PLC, I deliver modules in Construction Technology, Project Management, Sustainability, and Applied Engineering Maths, as well as <strong>NCUK Foundation Year</strong> programmes preparing international students for degree-level study.</p>
-        <p>As <strong>Research Lead at the University of West London</strong>, my work focuses on the Water-Energy-Food (WEF) Nexus and Digital Twin development for sustainable infrastructure — integrating IoT and AI for real-time wetland monitoring. Industry experience includes managing <strong>£45M+ construction projects</strong> across the UK and India with full HSE compliance.</p>
-        <div class="expertise-cells">
-          <div class="ex-cell">Civil &amp; Geotechnical Engineering</div>
-          <div class="ex-cell">Construction &amp; Site Management</div>
-          <div class="ex-cell">Higher Education Teaching</div>
-          <div class="ex-cell">Curriculum &amp; Programme Leadership</div>
-          <div class="ex-cell">WEF Nexus &amp; Digital Twin Research</div>
-          <div class="ex-cell">SCORM &amp; Moodle Digital Learning</div>
+      <div class="about-left reveal">
+        <p class="about-lead">I am a <strong>civil engineer, lecturer and researcher</strong> with ten years across infrastructure delivery, higher education and digital learning, in India and the UK. Pick a side of my work:</p>
+
+        <div class="hats" role="tablist" aria-label="Sides of my work">
+          <button type="button" role="tab" id="hat-eng" aria-controls="hp-eng" aria-selected="true">Engineer</button>
+          <button type="button" role="tab" id="hat-edu" aria-controls="hp-edu" aria-selected="false" tabindex="-1">Educator</button>
+          <button type="button" role="tab" id="hat-res" aria-controls="hp-res" aria-selected="false" tabindex="-1">Researcher</button>
+          <button type="button" role="tab" id="hat-men" aria-controls="hp-men" aria-selected="false" tabindex="-1">Mentor</button>
+        </div>
+
+        <div class="hat-panel" role="tabpanel" id="hp-eng" aria-labelledby="hat-eng">
+          <p>From supervising commercial and residential builds in Gujarat to leading geotechnical investigations in Mumbai and running a residential site in London, I have delivered <strong>£45M+ of construction projects</strong> with full CDM and HSE compliance.</p>
+          <div class="hat-stats">
+            <div><span class="hs-n" data-to="45" data-pre="£" data-suf="M+">£45M+</span><span class="hs-l">of projects led</span></div>
+            <div><span class="hs-n" data-to="5" data-suf="+">5+</span><span class="hs-l">major infrastructure site investigations</span></div>
+            <div><span class="hs-n" data-to="100" data-suf="%">100%</span><span class="hs-l">CDM &amp; HSE compliance on site</span></div>
+          </div>
+          <a class="hat-link" href="#projects">See my projects <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="hat-panel" role="tabpanel" id="hp-edu" aria-labelledby="hat-edu" hidden>
+          <p>I lecture in engineering at the <strong>University of East London through Malvern International PLC</strong>: Construction Technology, Project Management, Sustainability and Applied Engineering Maths, plus <strong>NCUK Foundation Year</strong> programmes. I also design BTEC and HNC curricula and build interactive SCORM and Moodle content for my modules.</p>
+          <div class="hat-stats">
+            <div><span class="hs-n" data-to="4">4</span><span class="hs-l">core engineering modules taught</span></div>
+            <div><span class="hs-n" data-to="8">8</span><span class="hs-l">interactive student tools built</span></div>
+            <div><span class="hs-n">FHEA</span><span class="hs-l">Fellowship in progress</span></div>
+          </div>
+          <a class="hat-link" href="#projects">See my teaching tools <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="hat-panel" role="tabpanel" id="hp-res" aria-labelledby="hat-res" hidden>
+          <p>As <strong>Research Lead at the University of West London</strong> I study how Europe governs the links between water, energy and food, and I work on digital twins for infrastructure, using IoT and AI for real-time wetland monitoring.</p>
+          <div class="hat-stats">
+            <div><span class="hs-n" data-to="22">22</span><span class="hs-l">organisations on my stakeholder map</span></div>
+            <div><span class="hs-n" data-to="13">13</span><span class="hs-l">countries covered</span></div>
+            <div><span class="hs-n" data-to="20">20</span><span class="hs-l">findings tracked against the latest evidence</span></div>
+          </div>
+          <a class="hat-link" href="/fwe-nexus/">Explore WEF Nexus Europe <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="hat-panel" role="tabpanel" id="hp-men" aria-labelledby="hat-men" hidden>
+          <p>I moved from site engineer in India to an MSc with Distinction and a lecturing post in London, and became a Graduate Member of the ICE on the way. I help students and professionals plan their own route: courses, accreditation, studying in the UK and changing careers.</p>
+          <div class="hat-stats">
+            <div><span class="hs-n" data-to="6">6</span><span class="hs-l">areas of career guidance</span></div>
+            <div><span class="hs-n">GMICE</span><span class="hs-l">ICE route walked first-hand</span></div>
+            <div><span class="hs-n">UK &amp; India</span><span class="hs-l">study and work experience</span></div>
+          </div>
+          <a class="hat-link" href="#services">How I can help <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="creds">
+          <div class="creds-lbl">Qualifications &amp; memberships</div>
+          <div class="creds-row">
+            <span class="cred cred--edu">MSc Civil Engineering · Distinction · UWL</span>
+            <span class="cred cred--edu">BE Civil Engineering · Merit · GTU</span>
+            <span class="cred">GMICE</span>
+            <span class="cred">GradIStructE</span>
+            <span class="cred">CIOB Educator Pathway</span>
+            <span class="cred">CSCS</span>
+            <span class="cred cred--wip">FHEA · in progress</span>
+          </div>
+          <a class="creds-more" href="#skills">All memberships <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="skills-pick">
+          <div class="creds-lbl" id="skills-pick-lbl">Tap a skill to see where I used it</div>
+          <div class="expertise-cells" role="group" aria-labelledby="skills-pick-lbl">
+            <button type="button" class="ex-cell" data-skill="civil" aria-pressed="false">Civil &amp; Geotechnical Engineering</button>
+            <button type="button" class="ex-cell" data-skill="site" aria-pressed="false">Construction &amp; Site Management</button>
+            <button type="button" class="ex-cell" data-skill="teach" aria-pressed="false">Higher Education Teaching</button>
+            <button type="button" class="ex-cell" data-skill="curr" aria-pressed="false">Curriculum &amp; Programme Leadership</button>
+            <button type="button" class="ex-cell" data-skill="research" aria-pressed="false">WEF Nexus &amp; Digital Twin Research</button>
+            <button type="button" class="ex-cell" data-skill="scorm" aria-pressed="false">SCORM &amp; Moodle Digital Learning</button>
+          </div>
         </div>
       </div>
-      <div class="reveal rd1">
-        <div class="timeline">
-          <div class="tl-item">
+
+      <div class="about-right reveal rd1">
+        <div class="career-glance" aria-hidden="true">
+          <div class="cg-head">Career at a glance <span>approximate dates</span></div>
+          <div class="cg-lanes" id="cgLanes"></div>
+          <div class="cg-axis"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
+        </div>
+
+        <div class="tl-filters" role="group" aria-label="Show in timeline">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="industry" aria-pressed="false"><i class="t-industry"></i>Industry</button>
+          <button type="button" data-f="teaching" aria-pressed="false"><i class="t-teaching"></i>Teaching</button>
+          <button type="button" data-f="research" aria-pressed="false"><i class="t-research"></i>Research</button>
+          <button type="button" data-f="study" aria-pressed="false"><i class="t-study"></i>Study</button>
+        </div>
+        <p class="tl-note" id="tlNote" aria-live="polite">Click a role for details.</p>
+
+        <div class="timeline" id="timeline">
+          <span class="tl-fill" aria-hidden="true"></span>
+          <div class="tl-item is-now" data-type="teaching" data-skills="teach curr scorm" data-start="2025.7" data-end="now" data-lane="Lecturer, UEL">
             <div class="tl-yr">2025–NOW</div>
             <div class="tl-content">
-              <div class="tl-role">Lecturer in Engineering &amp; NCUK Foundation Lecturer</div>
-              <div class="tl-org">University of East London via Malvern International PLC · London</div>
-              <div class="tl-desc">Engineering &amp; construction module delivery; Module Lead for assessments; SCORM &amp; Moodle digital content development</div>
+              <button type="button" class="tl-head" aria-expanded="false">
+                <span class="tl-role">Lecturer in Engineering &amp; NCUK Foundation Lecturer</span>
+                <span class="tl-org">University of East London via Malvern International PLC · London</span>
+              </button>
+              <div class="tl-more">
+                <div class="tl-desc">Engineering &amp; construction module delivery; Module Lead for assessments; SCORM &amp; Moodle digital content development</div>
+                <div class="tl-tags"><span>Teaching</span><span>Curriculum</span><span>SCORM &amp; Moodle</span></div>
+              </div>
             </div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item is-now" data-type="research" data-skills="research" data-start="2024" data-end="now" data-lane="Research Lead, UWL">
             <div class="tl-yr">2024–NOW</div>
             <div class="tl-content">
-              <div class="tl-role">Research Lead — WEF Nexus &amp; Digital Twin</div>
-              <div class="tl-org">University of West London · London</div>
-              <div class="tl-desc">Digital twin project for constructed wetland monitoring using IoT &amp; AI; EU policy evaluation &amp; stakeholder mapping</div>
+              <button type="button" class="tl-head" aria-expanded="false">
+                <span class="tl-role">Research Lead — WEF Nexus &amp; Digital Twin</span>
+                <span class="tl-org">University of West London · London</span>
+              </button>
+              <div class="tl-more">
+                <div class="tl-desc">Digital twin project for constructed wetland monitoring using IoT &amp; AI; EU policy evaluation &amp; stakeholder mapping. <a href="/fwe-nexus/">See the research website →</a></div>
+                <div class="tl-tags"><span>WEF Nexus</span><span>Digital twin</span><span>IoT &amp; AI</span></div>
+              </div>
             </div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item" data-type="teaching" data-skills="teach curr" data-start="2025.25" data-end="2025.7" data-lane="Programme Manager, Caspian">
             <div class="tl-yr">APR–SEP 2025</div>
             <div class="tl-content">
-              <div class="tl-role">Programme Manager / Lecturer in Construction</div>
-              <div class="tl-org">Caspian School of Academics · London</div>
-              <div class="tl-desc">Curriculum design &amp; QA for BTEC &amp; HNC programmes; promoted to Programme Manager</div>
+              <button type="button" class="tl-head" aria-expanded="false">
+                <span class="tl-role">Programme Manager / Lecturer in Construction</span>
+                <span class="tl-org">Caspian School of Academics · London</span>
+              </button>
+              <div class="tl-more">
+                <div class="tl-desc">Curriculum design &amp; QA for BTEC &amp; HNC programmes; promoted to Programme Manager</div>
+                <div class="tl-tags"><span>Curriculum</span><span>Quality assurance</span><span>Teaching</span></div>
+              </div>
             </div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item" data-type="industry" data-skills="site" data-start="2024.92" data-end="2025.3" data-lane="Site Manager, Prime Phenix">
             <div class="tl-yr">DEC 2024–APR 2025</div>
             <div class="tl-content">
-              <div class="tl-role">Site Manager / Technical Head</div>
-              <div class="tl-org">Prime Phenix · London</div>
-              <div class="tl-desc">Managed £15M+ residential project; 15% delay reduction; 100% CDM &amp; HSE compliance</div>
+              <button type="button" class="tl-head" aria-expanded="false">
+                <span class="tl-role">Site Manager / Technical Head</span>
+                <span class="tl-org">Prime Phenix · London</span>
+              </button>
+              <div class="tl-more">
+                <div class="tl-desc">Managed £15M+ residential project; 15% delay reduction; 100% CDM &amp; HSE compliance</div>
+                <div class="tl-tags"><span>£15M+</span><span>−15% delays</span><span>100% CDM &amp; HSE</span></div>
+              </div>
             </div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item" data-type="study" data-skills="civil research" data-start="2023" data-end="2024" data-lane="MSc, UWL">
             <div class="tl-yr">2023–2024</div>
             <div class="tl-content">
-              <div class="tl-role">MSc Civil Engineering — Distinction</div>
-              <div class="tl-org">University of West London</div>
-              <div class="tl-desc">Geotechnical engineering, resilient infrastructure &amp; digital innovation</div>
+              <button type="button" class="tl-head" aria-expanded="false">
+                <span class="tl-role">MSc Civil Engineering — Distinction</span>
+                <span class="tl-org">University of West London</span>
+              </button>
+              <div class="tl-more">
+                <div class="tl-desc">Geotechnical engineering, resilient infrastructure &amp; digital innovation</div>
+                <div class="tl-tags"><span>Distinction</span><span>Geotechnics</span><span>Digital innovation</span></div>
+              </div>
             </div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item" data-type="industry" data-skills="civil" data-start="2022" data-end="2023" data-lane="Geotechnical Engineer, FAMS">
             <div class="tl-yr">2022–2023</div>
             <div class="tl-content">
-              <div class="tl-role">Geotechnical Engineer</div>
-              <div class="tl-org">FAMS Design Solutions · Mumbai, India</div>
-              <div class="tl-desc">Led geotechnical investigations for 5+ major infrastructure projects; 20% efficiency gain</div>
+              <button type="button" class="tl-head" aria-expanded="false">
+                <span class="tl-role">Geotechnical Engineer</span>
+                <span class="tl-org">FAMS Design Solutions · Mumbai, India</span>
+              </button>
+              <div class="tl-more">
+                <div class="tl-desc">Led geotechnical investigations for 5+ major infrastructure projects; 20% efficiency gain</div>
+                <div class="tl-tags"><span>5+ projects</span><span>+20% efficiency</span></div>
+              </div>
             </div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item" data-type="industry" data-skills="civil site" data-start="2021" data-end="2022" data-lane="Project Manager, Teracon">
             <div class="tl-yr">2021–2022</div>
             <div class="tl-content">
-              <div class="tl-role">Project Manager / Senior Civil Engineer</div>
-              <div class="tl-org">Teracon Projects · Ahmedabad, India</div>
-              <div class="tl-desc">Managed £30M+ multi-storey projects; 5% under budget; 20% delay reduction</div>
+              <button type="button" class="tl-head" aria-expanded="false">
+                <span class="tl-role">Project Manager / Senior Civil Engineer</span>
+                <span class="tl-org">Teracon Projects · Ahmedabad, India</span>
+              </button>
+              <div class="tl-more">
+                <div class="tl-desc">Managed £30M+ multi-storey projects; 5% under budget; 20% delay reduction</div>
+                <div class="tl-tags"><span>£30M+</span><span>5% under budget</span><span>−20% delays</span></div>
+              </div>
             </div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item" data-type="industry" data-skills="civil site" data-start="2016" data-end="2021" data-lane="Civil Engineer, PSY &amp; Vahanvati">
             <div class="tl-yr">2016–2021</div>
             <div class="tl-content">
-              <div class="tl-role">Civil Engineer (Junior → Assistant)</div>
-              <div class="tl-org">PSY Group of Construction &amp; Vahanvati Corporation · India</div>
-              <div class="tl-desc">Supervised £10M+ commercial &amp; residential projects across Gujarat</div>
+              <button type="button" class="tl-head" aria-expanded="false">
+                <span class="tl-role">Civil Engineer (Junior → Assistant)</span>
+                <span class="tl-org">PSY Group of Construction &amp; Vahanvati Corporation · India</span>
+              </button>
+              <div class="tl-more">
+                <div class="tl-desc">Supervised £10M+ commercial &amp; residential projects across Gujarat</div>
+                <div class="tl-tags"><span>£10M+</span><span>Commercial &amp; residential</span></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1409,6 +1631,120 @@ function resetForm(){
   const msg=document.getElementById('fmsg');
   if(msg&&about&&!msg.value) msg.value='About: '+about+'\n\n';
   if(topic==='stakeholder'&&msg&&!msg.value) msg.value='Organisation I suggest adding: \n\nWhy it belongs on the map: ';
+})();
+
+// About: interactive roles, timeline and skills
+(function(){
+  const about=document.getElementById('about'); if(!about) return;
+  const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // count-up numbers in the open panel
+  function countUp(panel){
+    panel.querySelectorAll('.hs-n[data-to]').forEach(el=>{
+      const to=+el.dataset.to, pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+      if(RM){el.textContent=pre+to+suf;return;}
+      const t0=performance.now(), ms=900;
+      const step=t=>{const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3);
+        el.textContent=pre+Math.round(to*e)+suf; if(k<1) requestAnimationFrame(step);};
+      requestAnimationFrame(step);
+    });
+  }
+
+  // roles tabs
+  const tabs=[...about.querySelectorAll('.hats [role=tab]')];
+  function select(tab,focus){
+    tabs.forEach(t=>{const on=t===tab; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    if(focus) tab.focus();
+    countUp(document.getElementById(tab.getAttribute('aria-controls')));
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>select(t));
+    t.addEventListener('keydown',e=>{
+      let j=null;
+      if(e.key==='ArrowRight') j=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length;
+      if(e.key==='Home') j=0; if(e.key==='End') j=tabs.length-1;
+      if(j!==null){e.preventDefault(); select(tabs[j],true);}
+    });
+  });
+  let counted=false;
+  new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!counted){counted=true;countUp(about.querySelector('.hat-panel:not([hidden])'));o.disconnect();}});},{threshold:0.3})
+    .observe(about.querySelector('.hats'));
+
+  // timeline items
+  const items=[...about.querySelectorAll('.tl-item')];
+  const note=document.getElementById('tlNote');
+  items.forEach(it=>{
+    const btn=it.querySelector('.tl-head');
+    btn.addEventListener('click',()=>{
+      const open=!it.classList.contains('is-open');
+      it.classList.toggle('is-open',open); btn.setAttribute('aria-expanded',open);
+    });
+  });
+
+  // career at a glance lanes, built from the timeline
+  const lanesEl=document.getElementById('cgLanes');
+  const NOW=2026+(new Date().getMonth()+1)/12, Y0=2016, Y1=2026+11/12;
+  const LANES=[['industry','Industry'],['study','Study'],['teaching','Teaching'],['research','Research']];
+  let i=0;
+  LANES.forEach(([type,name])=>{
+    const lane=document.createElement('div'); lane.className='cg-lane';
+    lane.innerHTML='<span class="cg-name">'+name+'</span><span class="cg-track"></span>';
+    const track=lane.querySelector('.cg-track');
+    items.filter(it=>it.dataset.type===type).forEach(it=>{
+      const s=+it.dataset.start, e=it.dataset.end==='now'?Math.min(NOW,Y1):+it.dataset.end;
+      const b=document.createElement('span'); b.className='cg-bar t-'+type+(it.dataset.end==='now'?' is-now':'');
+      b.style.left=((s-Y0)/(Y1-Y0)*100)+'%';
+      b.style.width='calc('+((e-s)/(Y1-Y0)*100)+'% - 2px)';
+      b.style.setProperty('--i',i++); b.title=it.dataset.lane;
+      b._item=it; track.appendChild(b);
+    });
+    lanesEl.appendChild(lane);
+  });
+  const bars=[...lanesEl.querySelectorAll('.cg-bar')];
+
+  // filters and skills
+  const fBtns=[...about.querySelectorAll('.tl-filters button')];
+  const sBtns=[...about.querySelectorAll('button.ex-cell')];
+  let filter='all', skill=null;
+  function apply(){
+    items.forEach(it=>{
+      it.hidden=filter!=='all'&&it.dataset.type!==filter;
+      const hit=!!skill&&it.dataset.skills.split(' ').includes(skill);
+      it.classList.toggle('is-hit',hit);
+      it.classList.toggle('is-dim',!!skill&&!hit);
+    });
+    bars.forEach(b=>b.classList.toggle('is-dim',b._item.hidden||b._item.classList.contains('is-dim')));
+    fBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+    sBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.skill===skill));
+    if(skill){
+      const n=items.filter(it=>it.classList.contains('is-hit')).length;
+      const lbl=sBtns.find(b=>b.dataset.skill===skill).textContent;
+      note.textContent=lbl+': used in '+n+' role'+(n===1?'':'s')+', highlighted below.';
+    } else note.textContent=filter==='all'?'Click a role for details.':'Showing '+items.filter(it=>!it.hidden).length+' '+filter+' roles.';
+    progress();
+  }
+  fBtns.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f; skill=null; apply();}));
+  sBtns.forEach(b=>b.addEventListener('click',()=>{
+    skill=skill===b.dataset.skill?null:b.dataset.skill; filter='all'; apply();
+    if(skill&&window.innerWidth<=900){
+      const first=items.find(it=>it.classList.contains('is-hit'));
+      if(first) first.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+    }
+  }));
+
+  // scroll progress along the timeline
+  const tl=document.getElementById('timeline');
+  function progress(){
+    if(RM) return;
+    const r=tl.getBoundingClientRect(), mid=window.innerHeight*0.6;
+    const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
+    tl.style.setProperty('--p',p.toFixed(3));
+  }
+  window.addEventListener('scroll',progress,{passive:true});
+  window.addEventListener('resize',progress);
+  progress();
 })();
 </script>
 </body>
