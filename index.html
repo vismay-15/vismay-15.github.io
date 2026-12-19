@@ -1043,6 +1043,13 @@ a.band-stat .band-s{color:#8fd3c6;}
 }
 @media(prefers-reduced-motion:reduce){.s-chips li{animation:none;}.m-card{transition:none;}}
 
+/* two "working towards" cards side by side */
+.fc-grid{grid-template-columns:repeat(6,1fr);}
+.fc{grid-column:span 2;}
+.fc--wip{grid-column:span 3;height:auto;aspect-ratio:auto;min-height:104px;}
+.fc--wip .fc-f{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;}
+.fc--wip .fc-k{order:0;}
+
 </style>
 </head>
 <body>
@@ -1269,8 +1276,14 @@ a.band-stat .band-s{color:#8fd3c6;}
               <span class="fc-b"><strong>Working towards Fellowship</strong><em>FHEA</em><span>Higher Education Teaching &amp; Learning</span></span>
             </span>
           </button>
+          <button type="button" class="fc fc--wip" aria-pressed="false" style="--i:7">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">In progress</span><span class="fc-ab">FCIOB</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Working towards Fellowship</strong><em>FCIOB</em><span>Chartered Institute of Building</span></span>
+            </span>
+          </button>
         </div>
-        <a class="creds-more" href="#skills">Skills and all memberships <span aria-hidden="true">→</span></a>
+        <a class="creds-more" href="#skills">See my skills <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -1864,17 +1877,6 @@ a.band-stat .band-s{color:#8fd3c6;}
           <ul class="s-chips"><li style="--i:0">WEF Nexus Research</li><li style="--i:1">CDM Regulations</li><li style="--i:2">BTEC / HNC Programmes</li><li style="--i:3">Ofqual &amp; NOCN Frameworks</li><li style="--i:4">EU Policy &amp; Governance</li><li style="--i:5">IoT &amp; AI Technologies</li><li style="--i:6">Resilient Infrastructure</li><li style="--i:7">UK Higher Education</li><li style="--i:8">Construction Materials &amp; Testing</li></ul>
         </div>
       </div>
-    </div>
-    <div class="m-head reveal">
-      <div class="section-eyebrow">Professional memberships</div>
-    </div>
-    <div class="m-grid">
-        <div class="m-card reveal" style="--i:0"><span class="m-seal" aria-hidden="true">ICE</span><div><div class="mem-name">GMICE</div><div class="mem-sub">Graduate Member — Institution of Civil Engineers, UK</div></div><span class="m-tick" aria-hidden="true">✓</span></div>
-        <div class="m-card reveal" style="--i:1"><span class="m-seal" aria-hidden="true" style="font-size:.5rem">IStructE</span><div><div class="mem-name">GradIStructE</div><div class="mem-sub">Graduate Member — Institution of Structural Engineers, UK</div></div><span class="m-tick" aria-hidden="true">✓</span></div>
-        <div class="m-card reveal" style="--i:2"><span class="m-seal" aria-hidden="true">CIOB</span><div><div class="mem-name">CIOB — Educator Pathway</div><div class="mem-sub">Member — Chartered Institute of Building, UK</div></div><span class="m-tick" aria-hidden="true">✓</span></div>
-        <div class="m-card reveal" style="--i:3"><span class="m-seal" aria-hidden="true">CSCS</span><div><div class="mem-name">CSCS White Card</div><div class="mem-sub">Academically Qualified Person — Construction Skills</div></div><span class="m-tick" aria-hidden="true">✓</span></div>
-        <div class="m-card m-card--wip reveal" style="--i:4"><span class="m-seal" aria-hidden="true">FCIOB</span><div><div class="mem-name">Working towards FCIOB</div><div class="mem-sub">Fellowship of the Chartered Institute of Building</div></div><span class="m-tag">In progress</span></div>
-        <div class="m-card m-card--wip reveal" style="--i:5"><span class="m-seal" aria-hidden="true">FHEA</span><div><div class="mem-name">FHEA in progress</div><div class="mem-sub">Fellowship in Higher Education Teaching &amp; Learning</div></div><span class="m-tag">In progress</span></div>
     </div>
   </div>
 </section>
