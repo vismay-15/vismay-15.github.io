@@ -975,6 +975,36 @@ a.band-stat .band-s{color:#8fd3c6;}
 .about-side .creds-more{margin-top:16px;}
 @media(prefers-reduced-motion:reduce){.cq--wip .cq-m{animation:none;}.cq{transition:none;}.reveal:not(.in) .cq{opacity:1;}}
 
+/* credentials: flip cards on a dark panel */
+.about-side--dark{background:var(--slate);border:0;border-radius:14px;padding:28px 26px 24px;color:#fff;background-image:radial-gradient(circle at 85% 0%,rgba(31,154,133,.28),transparent 55%);}
+.about-side--dark .cq-head{color:#fff;margin:0;}
+.fc-note{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin:6px 0 18px;}
+.about-side--dark .creds-more{color:#8fd3c6;margin-top:18px;}
+.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.fc{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;aspect-ratio:1/1.08;perspective:700px;--c:#3a465c;transition:opacity .5s calc(var(--i)*70ms),transform .5s calc(var(--i)*70ms);}
+.reveal:not(.in) .fc{opacity:0;transform:translateY(14px);}
+.fc--deg{--c:#147564;}
+.fc--wip{--c:#b55e0e;grid-column:span 3;aspect-ratio:auto;height:92px;}
+.fc-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+.fc:hover .fc-in,.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg);}
+.fc:focus-visible{outline:2px solid #ffd27a;outline-offset:3px;border-radius:12px;}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:12px;}
+.fc-f{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 100%,#fff 0%),color-mix(in srgb,var(--c) 70%,#000));border:1px solid rgba(255,255,255,.14);justify-content:space-between;text-align:left;}
+.fc-k{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.65);}
+.fc-ab{font-family:'Playfair Display',serif;font-size:1.7rem;line-height:1.05;color:#fff;}
+.fc--sm .fc-ab{font-size:1.12rem;}
+.fc-hint{position:absolute;right:10px;top:8px;font-size:.8rem;color:rgba(255,255,255,.4);}
+.fc-b{background:#fff;color:var(--ink);transform:rotateY(180deg);justify-content:center;gap:3px;text-align:left;border-top:4px solid var(--c);}
+.fc-b strong{font-size:.8rem;line-height:1.2;font-weight:600;}
+.fc-b em{font-style:normal;font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);}
+.fc-b span{font-size:.68rem;line-height:1.3;color:var(--ink-light);}
+.fc--wip .fc-f{flex-direction:row;align-items:center;gap:16px;justify-content:flex-start;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 12px,transparent 12px 24px),linear-gradient(150deg,#b55e0e,#7c3f08);background-size:34px 34px,auto;animation:wipMove 1.6s linear infinite;}
+@keyframes wipMove{to{background-position:34px 0,0 0;}}
+.fc--wip .fc-k{order:2;background:rgba(0,0,0,.28);padding:5px 10px;border-radius:999px;color:#fff;}
+.fc--wip .fc-b{flex-direction:column;}
+@media(max-width:420px){.fc-ab{font-size:1.35rem;}.fc--sm .fc-ab{font-size:.92rem;}.fc-f,.fc-b{padding:9px;}.fc-b strong{font-size:.7rem;}.fc-b span{font-size:.6rem;}}
+@media(prefers-reduced-motion:reduce){.fc-in{transition:none;}.fc--wip .fc-f{animation:none;}.fc{transition:none;}.reveal:not(.in) .fc{opacity:1;transform:none;}}
+
 </style>
 </head>
 <body>
@@ -1155,24 +1185,53 @@ a.band-stat .band-s{color:#8fd3c6;}
           <div class="ex-cell">SCORM &amp; Moodle Digital Learning</div>
         </div>
       </div>
-      <div class="about-side reveal rd1">
+      <div class="about-side about-side--dark reveal rd1">
         <div class="cq-head">Qualifications &amp; memberships</div>
-        <div class="cq-lbl">Degrees</div>
-        <ul class="cq-list">
-          <li class="cq cq--deg" style="--i:0"><span class="cq-m" aria-hidden="true">MSc</span><span class="cq-t"><strong>MSc Civil Engineering</strong><span>Distinction · University of West London</span></span><span class="cq-s">✓</span></li>
-          <li class="cq cq--deg" style="--i:1"><span class="cq-m" aria-hidden="true">BE</span><span class="cq-t"><strong>BE Civil Engineering</strong><span>Merit · Gujarat Technological University</span></span><span class="cq-s">✓</span></li>
-        </ul>
-        <div class="cq-lbl">Professional bodies</div>
-        <ul class="cq-list">
-          <li class="cq " style="--i:2"><span class="cq-m" aria-hidden="true">ICE</span><span class="cq-t"><strong>GMICE</strong><span>Graduate Member · Institution of Civil Engineers</span></span><span class="cq-s">✓</span></li>
-          <li class="cq " style="--i:3"><span class="cq-m" aria-hidden="true" style="font-size:.5rem;letter-spacing:0">IStructE</span><span class="cq-t"><strong>GradIStructE</strong><span>Graduate Member · Institution of Structural Engineers</span></span><span class="cq-s">✓</span></li>
-          <li class="cq " style="--i:4"><span class="cq-m" aria-hidden="true">CIOB</span><span class="cq-t"><strong>CIOB Educator Pathway</strong><span>Member · Chartered Institute of Building</span></span><span class="cq-s">✓</span></li>
-          <li class="cq " style="--i:5"><span class="cq-m" aria-hidden="true">CSCS</span><span class="cq-t"><strong>CSCS White Card</strong><span>Academically Qualified Person</span></span><span class="cq-s">✓</span></li>
-        </ul>
-        <div class="cq-lbl">Working towards</div>
-        <ul class="cq-list">
-          <li class="cq cq--wip" style="--i:6"><span class="cq-m" aria-hidden="true">FHEA</span><span class="cq-t"><strong>FHEA</strong><span>Fellowship in Higher Education Teaching &amp; Learning</span></span><span class="cq-s">In progress</span></li>
-        </ul>
+        <p class="fc-note">Tap a card to turn it over.</p>
+        <div class="fc-grid">
+          <button type="button" class="fc fc--deg" aria-pressed="false" style="--i:0">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Degree</span><span class="fc-ab">MSc</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>MSc Civil Engineering</strong><em>Distinction</em><span>University of West London</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--deg" aria-pressed="false" style="--i:1">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Degree</span><span class="fc-ab">BE</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>BE Civil Engineering</strong><em>Merit</em><span>Gujarat Technological University</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--mem" aria-pressed="false" style="--i:2">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Member</span><span class="fc-ab">GMICE</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Graduate Member</strong><em>GMICE</em><span>Institution of Civil Engineers</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--mem fc--sm" aria-pressed="false" style="--i:3">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Member</span><span class="fc-ab">Grad<br>IStructE</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Graduate Member</strong><em>GradIStructE</em><span>Institution of Structural Engineers</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--mem" aria-pressed="false" style="--i:4">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Member</span><span class="fc-ab">CIOB</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Educator Pathway</strong><span>Chartered Institute of Building</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--mem" aria-pressed="false" style="--i:5">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Card</span><span class="fc-ab">CSCS</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>White Card</strong><span>Academically Qualified Person</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--wip" aria-pressed="false" style="--i:6">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">In progress</span><span class="fc-ab">FHEA</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Working towards Fellowship</strong><em>FHEA</em><span>Higher Education Teaching &amp; Learning</span></span>
+            </span>
+          </button>
+        </div>
         <a class="creds-more" href="#skills">Skills and all memberships <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -2175,6 +2234,9 @@ function resetForm(){
   function showTool(){cards.forEach(c=>{const on=c.dataset.tool===tsel.value; c.hidden=!on; if(on){c.style.animation='none'; void c.offsetWidth; c.style.animation='';}});}
   if(tsel){tsel.addEventListener('change',showTool); showTool();}
 })();
+
+// credential flip cards
+document.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
 </script>
 </body>
 </html>
