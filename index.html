@@ -319,14 +319,14 @@ button.ex-cell[aria-pressed="true"]::before{color:var(--white);}
 .cg-track{position:relative;height:12px;background:var(--surface);border-radius:6px;}
 .cg-bar{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--c);transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .25s;transition-delay:calc(var(--i)*90ms),0s;}
 .career-glance.in .cg-bar,.about-right.in .cg-bar{transform:scaleX(1);}
-.cg-bar.is-now::after{content:'';position:absolute;right:-3px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:pulse 2s infinite;}
+.cg-bar.is-now::after{content:'';position:absolute;right:-3px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:aboutPulse 2s infinite;}
 .cg-bar.is-dim{opacity:.18;}
 .cg-axis{display:flex;justify-content:space-between;margin:8px 0 0 82px;font-family:'DM Mono',monospace;font-size:0.55rem;color:var(--ink-light);}
 .t-industry{--c:var(--amber);}
 .t-teaching{--c:var(--teal);}
 .t-research{--c:#2a62a8;}
 .t-study{--c:var(--slate-mid);}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent);}70%{box-shadow:0 0 0 8px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
+@keyframes aboutPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent);}70%{box-shadow:0 0 0 8px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
 
 /* filters */
 .tl-filters{display:flex;flex-wrap:wrap;gap:6px;}
@@ -345,7 +345,7 @@ button.ex-cell[aria-pressed="true"]::before{color:var(--white);}
 .tl-item[data-type="study"]{--c:var(--slate-mid);}
 .tl-item .tl-yr{color:var(--c);}
 .tl-item .tl-yr::after{border-color:var(--c);z-index:2;}
-.tl-item.is-now .tl-yr::after{background:var(--c);animation:pulse 2s infinite;}
+.tl-item.is-now .tl-yr::after{background:var(--c);animation:aboutPulse 2s infinite;}
 .tl-item.is-open .tl-yr::after{background:var(--c);}
 .tl-item[hidden]{display:none;}
 .tl-item.is-dim{opacity:.35;}
@@ -785,10 +785,10 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
         </div>
 
         <div class="hat-panel" role="tabpanel" id="hp-edu" aria-labelledby="hat-edu" hidden>
-          <p>I lecture in engineering at the <strong>University of East London through Malvern International PLC</strong>: Construction Technology, Project Management, Sustainability and Applied Engineering Maths, plus <strong>NCUK Foundation Year</strong> programmes. I also build interactive SCORM and Moodle content for my modules.</p>
+          <p>I lecture in engineering at the <strong>University of East London through Malvern International PLC</strong>: Construction Technology, Project Management, Sustainability and Applied Engineering Maths, plus <strong>NCUK Foundation Year</strong> programmes. I also design BTEC and HNC curricula and build interactive SCORM and Moodle content for my modules.</p>
           <div class="hat-stats">
             <div><span class="hs-n" data-to="4">4</span><span class="hs-l">core engineering modules taught</span></div>
-            <div><span class="hs-n">BTEC &amp; HNC</span><span class="hs-l">curricula designed and quality-assured</span></div>
+            <div><span class="hs-n" data-to="8">8</span><span class="hs-l">interactive student tools built</span></div>
             <div><span class="hs-n">FHEA</span><span class="hs-l">Fellowship in progress</span></div>
           </div>
           <a class="hat-link" href="#projects">See my teaching tools <span aria-hidden="true">→</span></a>
