@@ -828,6 +828,46 @@ a.band-stat .band-s{color:#8fd3c6;}
   .read-bar{display:none;}
 }
 
+/* tools: dropdown instead of a wall of cards */
+.has-drop{position:relative;}
+.caret{font-size:.6rem;margin-left:2px;}
+.drop{list-style:none;position:absolute;top:100%;left:0;min-width:330px;background:var(--white);border:1px solid var(--border);border-top:3px solid var(--teal);box-shadow:0 18px 40px rgba(28,36,50,.16);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:600;}
+.has-drop:hover .drop,.has-drop:focus-within .drop{opacity:1;visibility:visible;transform:none;}
+.drop li a{border:0!important;text-transform:none;letter-spacing:0;font-size:.84rem;font-weight:400;padding:8px 18px;color:var(--ink-mid);}
+.drop li a:hover,.drop li a:focus-visible{background:var(--teal-light);color:var(--teal);}
+.drop-h{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-light);padding:10px 18px 4px;}
+.drop-all{border-top:1px solid var(--border);margin-top:8px;padding-top:4px;}
+.drop-all a{font-weight:600!important;color:var(--teal)!important;}
+.has-drop:has(.drop-all a.is-active)>a{color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal);}
+.drop a.is-active{box-shadow:none;}
+.tool-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;}
+.tool-pick label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-mid);}
+.tool-select{position:relative;flex:1;min-width:260px;max-width:520px;}
+.tool-select::after{content:'▾';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--teal);pointer-events:none;}
+.tool-select select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:.98rem;font-weight:500;color:var(--ink);background:var(--white);border:1px solid var(--border-mid);border-radius:6px;padding:14px 44px 14px 16px;cursor:pointer;transition:border-color .2s,box-shadow .2s;}
+.tool-select select:hover{border-color:var(--teal);}
+.tool-select select:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+#tools .tools-grid{display:block;}
+#tools .tool-card{display:grid;grid-template-columns:auto 1fr auto;gap:8px 28px;align-items:center;padding:32px 34px;}
+#tools .tool-card[hidden]{display:none;}
+#tools .tool-card::before{transform:scaleX(1);}
+#tools .tool-card:hover{transform:none;}
+#tools .tool-card-top{grid-row:1/5;flex-direction:column-reverse;align-items:center;gap:14px;margin:0;}
+#tools .tool-icon{font-size:3.4rem;}
+#tools .tool-meta{align-items:center;}
+#tools .tool-title{grid-column:2;font-size:1.5rem;margin:0;}
+#tools .tool-desc{grid-column:2;font-size:.9rem;margin:0;max-width:70ch;}
+#tools .tool-card .proj-tags{grid-column:2;margin:4px 0 0!important;}
+#tools .tool-btn{grid-column:3;grid-row:1/5;align-self:center;margin:0;padding:14px 24px;white-space:nowrap;}
+@media(max-width:900px){
+  #tools .tool-card{grid-template-columns:1fr;padding:24px 20px;gap:12px;}
+  #tools .tool-card-top{grid-row:auto;flex-direction:row;justify-content:space-between;}
+  #tools .tool-icon{font-size:2.2rem;}
+  #tools .tool-title,#tools .tool-desc,#tools .tool-card .proj-tags,#tools .tool-btn{grid-column:1;grid-row:auto;}
+  #tools .tool-title{font-size:1.2rem;}
+  .tool-select{min-width:100%;}
+}
+
 </style>
 </head>
 <body>
@@ -845,7 +885,23 @@ a.band-stat .band-s{color:#8fd3c6;}
     <li><a href="#about">About</a></li>
     <li><a href="#services">Guidance</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#tools">Tools</a></li>
+    <li class="has-drop"><a href="#tools" aria-haspopup="true">Tools <span class="caret" aria-hidden="true">▾</span></a>
+      <ul class="drop">
+        <li class="drop-h">Materials</li>
+        <li><a href="Tensile_Testing_Lab.html" target="_blank" rel="noopener">Tensile Strength Testing Laboratory</a></li>
+        <li><a href="Tensile_Fracture_Hub.html" target="_blank" rel="noopener">Tensile Strength &amp; Fracture Behaviour Hub</a></li>
+        <li><a href="Virtual_Fatigue_Lab.html" target="_blank" rel="noopener">Virtual Fatigue Test Laboratory</a></li>
+        <li><a href="AtomicBonding_.html" target="_blank" rel="noopener">Atomic Bonding &amp; Crystal Structures</a></li>
+        <li class="drop-h">Construction &amp; management</li>
+        <li><a href="stakeholder_management.html" target="_blank" rel="noopener">Stakeholder Management &amp; Safety Soccer Challenge</a></li>
+        <li><a href="Construction_Interactive_.html" target="_blank" rel="noopener">Building Construction Process — Interactive Hub</a></li>
+        <li class="drop-h">Sustainability</li>
+        <li><a href="carbon-emissions-platform_.html" target="_blank" rel="noopener">Carbon Emissions — Interactive Field Manual for Engineers</a></li>
+        <li class="drop-h">Mathematics</li>
+        <li><a href="Tesseract_Explainer.html" target="_blank" rel="noopener">The Tesseract — 4D Geometry Explainer</a></li>
+        <li class="drop-all"><a href="#tools">See all tools →</a></li>
+      </ul>
+    </li>
     <li><a href="#research">Research</a></li>
     <li><a href="/fwe-nexus/">WEF Nexus</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -1322,21 +1378,35 @@ a.band-stat .band-s{color:#8fd3c6;}
         <div class="section-eyebrow reveal">Learning by doing</div>
         <h2 class="section-h2 reveal">Interactive<br><em>Student Tools</em></h2>
       </div>
-      <p class="svc-intro-p reveal rd1">Bespoke web-based learning tools built for engineering students — covering materials science, construction processes, sustainability, and project management. Each tool is fully interactive and opens on any device.</p>
+      <p class="svc-intro-p reveal rd1">Bespoke web-based learning tools built for engineering students — covering materials science, construction processes, sustainability, and project management. Each tool is fully interactive and opens on any device. Choose one from the menu below.</p>
     </div>
-    <div class="tool-bar reveal">
-      <div class="tool-filters" role="group" aria-label="Filter tools by subject">
-        <button type="button" data-cat="all" aria-pressed="true">All <b>8</b></button>
-        <button type="button" data-cat="materials" aria-pressed="false">Materials <b>4</b></button>
-        <button type="button" data-cat="construction" aria-pressed="false">Construction &amp; management <b>2</b></button>
-        <button type="button" data-cat="sustainability" aria-pressed="false">Sustainability <b>1</b></button>
-        <button type="button" data-cat="maths" aria-pressed="false">Mathematics <b>1</b></button>
+    <div class="tool-pick reveal">
+      <label for="toolSelect">Choose a tool</label>
+      <div class="tool-select">
+        <select id="toolSelect">
+          <optgroup label="Materials">
+            <option value="Tensile_Testing_Lab.html">Tensile Strength Testing Laboratory</option>
+            <option value="Tensile_Fracture_Hub.html">Tensile Strength &amp; Fracture Behaviour Hub</option>
+            <option value="Virtual_Fatigue_Lab.html">Virtual Fatigue Test Laboratory</option>
+            <option value="AtomicBonding_.html">Atomic Bonding &amp; Crystal Structures</option>
+          </optgroup>
+          <optgroup label="Construction &amp; management">
+            <option value="stakeholder_management.html">Stakeholder Management &amp; Safety Soccer Challenge</option>
+            <option value="Construction_Interactive_.html">Building Construction Process — Interactive Hub</option>
+          </optgroup>
+          <optgroup label="Sustainability">
+            <option value="carbon-emissions-platform_.html">Carbon Emissions — Interactive Field Manual for Engineers</option>
+          </optgroup>
+          <optgroup label="Mathematics">
+            <option value="Tesseract_Explainer.html">The Tesseract — 4D Geometry Explainer</option>
+          </optgroup>
+        </select>
       </div>
-      <span class="tool-count" id="toolCount" aria-live="polite">Showing 8 tools</span>
+      <span class="tool-count">8 tools · opens in a new tab</span>
     </div>
     <div class="tools-grid">
 
-      <div class="tool-card" data-cat="construction">
+      <div class="tool-card" data-cat="construction" data-tool="stakeholder_management.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-education">Education</span>
@@ -1355,7 +1425,7 @@ a.band-stat .band-s{color:#8fd3c6;}
         <a href="stakeholder_management.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card" data-cat="materials">
+      <div class="tool-card" data-cat="materials" data-tool="Tensile_Testing_Lab.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Materials</span>
@@ -1374,7 +1444,7 @@ a.band-stat .band-s{color:#8fd3c6;}
         <a href="Tensile_Testing_Lab.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card" data-cat="materials">
+      <div class="tool-card" data-cat="materials" data-tool="Tensile_Fracture_Hub.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Materials</span>
@@ -1393,7 +1463,7 @@ a.band-stat .band-s{color:#8fd3c6;}
         <a href="Tensile_Fracture_Hub.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card" data-cat="materials">
+      <div class="tool-card" data-cat="materials" data-tool="Virtual_Fatigue_Lab.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Materials</span>
@@ -1412,7 +1482,7 @@ a.band-stat .band-s{color:#8fd3c6;}
         <a href="Virtual_Fatigue_Lab.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card" data-cat="materials">
+      <div class="tool-card" data-cat="materials" data-tool="AtomicBonding_.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Materials</span>
@@ -1431,7 +1501,7 @@ a.band-stat .band-s{color:#8fd3c6;}
         <a href="AtomicBonding_.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card" data-cat="maths">
+      <div class="tool-card" data-cat="maths" data-tool="Tesseract_Explainer.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Mathematics</span>
@@ -1450,7 +1520,7 @@ a.band-stat .band-s{color:#8fd3c6;}
         <a href="Tesseract_Explainer.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card" data-cat="sustainability">
+      <div class="tool-card" data-cat="sustainability" data-tool="carbon-emissions-platform_.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-education">Sustainability</span>
@@ -1469,7 +1539,7 @@ a.band-stat .band-s{color:#8fd3c6;}
         <a href="carbon-emissions-platform_.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card" data-cat="construction">
+      <div class="tool-card" data-cat="construction" data-tool="Construction_Interactive_.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-education">Construction</span>
@@ -2035,16 +2105,11 @@ function resetForm(){
     if(opt) sel.value=opt.value;
   }));
 
-  // tools filter
-  const tf=[...document.querySelectorAll('.tool-filters button')];
+  // tools dropdown
+  const tsel=document.getElementById('toolSelect');
   const cards=[...document.querySelectorAll('#tools .tool-card')];
-  const count=document.getElementById('toolCount');
-  tf.forEach(b=>b.addEventListener('click',()=>{
-    const c=b.dataset.cat; let n=0;
-    tf.forEach(x=>x.setAttribute('aria-pressed',x===b));
-    cards.forEach(card=>{const show=c==='all'||card.dataset.cat===c; card.hidden=!show; if(show){n++; card.style.animation='none'; void card.offsetWidth; card.style.animation='';}});
-    count.textContent='Showing '+n+' tool'+(n===1?'':'s');
-  }));
+  function showTool(){cards.forEach(c=>{const on=c.dataset.tool===tsel.value; c.hidden=!on; if(on){c.style.animation='none'; void c.offsetWidth; c.style.animation='';}});}
+  if(tsel){tsel.addEventListener('change',showTool); showTool();}
 })();
 </script>
 </body>
