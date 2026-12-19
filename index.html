@@ -945,12 +945,15 @@ a.band-stat .band-s{color:#8fd3c6;}
   .fl:not(.is-active).is-built .fl-box{filter:none;}
 }
 
-/* logo: three stacked storeys (industry, teaching, research) */
-.nav-mark{flex-shrink:0;overflow:visible;}
-.lg-s{transition:transform .35s cubic-bezier(.2,.9,.3,1.3);}
-.nav-brand:hover .lg-3,.nav-brand:focus-visible .lg-3{transform:translateY(-3px);}
-.nav-brand:hover .lg-1,.nav-brand:focus-visible .lg-1{transform:translateY(3px);}
-@media(prefers-reduced-motion:reduce){.lg-s{transition:none;}}
+/* logo: VL as a truss over water */
+.nav-mark{flex-shrink:0;}
+.lg-w{animation:lgWave 3.2s linear infinite;animation-play-state:paused;}
+.nav-brand:hover .lg-w,.nav-brand:focus-visible .lg-w{animation-play-state:running;}
+@keyframes lgWave{to{transform:translateX(26px);}}
+.lg-n circle{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.2,.9,.3,1.5);}
+.nav-brand:hover .lg-n circle{transform:scale(1.25);}
+@media(prefers-reduced-motion:reduce){.lg-w{animation:none;}.lg-n circle{transition:none;}}
+
 
 /* credentials wall */
 .about-side{padding:26px 24px 22px;}
@@ -1012,7 +1015,7 @@ a.band-stat .band-s{color:#8fd3c6;}
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-brand">
-    <svg class="nav-mark" viewBox="0 -3 40 46" width="40" height="46" aria-hidden="true"><g class="lg-s lg-1"><polygon fill="#b55e0e" points="6,27.0 20,34.5 20,40.0 6,32.5"/><polygon fill="#b55e0e" style="filter:brightness(.7)" points="34,27.0 20,34.5 20,40.0 34,32.5"/><polygon fill="#b55e0e" style="filter:brightness(1.28)" points="20,19.5 34,27.0 20,34.5 6,27.0"/></g><g class="lg-s lg-2"><polygon fill="#0d5c4f" points="6,19.0 20,26.5 20,32.0 6,24.5"/><polygon fill="#0d5c4f" style="filter:brightness(.7)" points="34,19.0 20,26.5 20,32.0 34,24.5"/><polygon fill="#0d5c4f" style="filter:brightness(1.28)" points="20,11.5 34,19.0 20,26.5 6,19.0"/></g><g class="lg-s lg-3"><polygon fill="#2a62a8" points="6,11.0 20,18.5 20,24.0 6,16.5"/><polygon fill="#2a62a8" style="filter:brightness(.7)" points="34,11.0 20,18.5 20,24.0 34,16.5"/><polygon fill="#2a62a8" style="filter:brightness(1.28)" points="20,3.5 34,11.0 20,18.5 6,11.0"/></g></svg>
+    <svg class="nav-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><defs><clipPath id="lgc"><rect x="4" y="50" width="56" height="14"/></clipPath></defs><path d="M6 48H58" stroke="#1c2432" stroke-width="4" stroke-linecap="round"/><path d="M10 14 24 46 38 14" fill="none" stroke="#0d7a68" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 14V46" stroke="#1c2432" stroke-width="5" stroke-linecap="round"/><path d="M10 14H46" stroke="#1c2432" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><path d="M24 46 46 14" stroke="#1c2432" stroke-width="2.2" opacity=".55"/><g class="lg-n" fill="#c9731f"><circle cx="10" cy="14" r="4"/><circle cx="38" cy="14" r="4"/><circle cx="24" cy="47" r="4"/><circle cx="46" cy="14" r="4"/><circle cx="46" cy="47" r="4"/></g><g clip-path="url(#lgc)"><path class="lg-w" d="M-20 57q6.500-5 13 0t13 0 13 0 13 0 13 0 13 0 13 0 13 0" fill="none" stroke="#2f6fc2" stroke-width="2.6" stroke-linecap="round"/></g></svg>
     <div>
       <div class="nav-text-name">Vismay Loliyaniya</div>
       <div class="nav-text-role">GMICE · Educator · Researcher<span class="role-extra"> · Career Advisor</span></div>
