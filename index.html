@@ -1008,6 +1008,48 @@ a.band-stat .band-s{color:#8fd3c6;}
 @media(max-width:420px){.fc-ab{font-size:1.35rem;}.fc--sm .fc-ab{font-size:.92rem;}.fc-f,.fc-b{padding:9px;}.fc-b strong{font-size:.7rem;}.fc-b span{font-size:.6rem;}}
 @media(prefers-reduced-motion:reduce){.fc-in{transition:none;}.fc--wip .fc-f{animation:none;}.fc{transition:none;}.reveal:not(.in) .fc{opacity:1;transform:none;}}
 
+/* skills: area chooser + membership cards */
+.skillz .g-tabs button{grid-template-columns:12px 1fr auto;}
+.skillz .g-tabs button i{width:10px;height:10px;border-radius:3px;background:var(--c);}
+.skillz .g-tabs button[aria-selected="true"]{background:var(--slate);border-color:var(--slate);}
+.s-n{font-family:'Playfair Display',serif;font-size:1.3rem;line-height:1;color:var(--ink-light);}
+.skillz .g-tabs button[aria-selected="true"] .s-n{color:#fff;}
+.s-panel{grid-area:1/1;background:var(--slate);color:#fff;border-radius:8px;padding:38px 40px 36px;position:relative;overflow:hidden;border-top:4px solid var(--c);min-height:330px;}
+.s-panel[hidden]{display:none;}
+.s-panel .g-kicker{color:color-mix(in srgb,var(--c) 55%,#fff);}
+.s-chips{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;position:relative;}
+.s-chips li{font-size:.86rem;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;animation:chipIn .45s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*45ms);transition:background .2s,border-color .2s,transform .2s;}
+.s-chips li:hover{background:var(--c);border-color:var(--c);transform:translateY(-3px);}
+@keyframes chipIn{from{opacity:0;transform:translateY(12px) scale(.9);}}
+.m-head{margin-top:64px;}
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;}
+.m-card{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 14px;transition:opacity .6s calc(var(--i)*70ms),transform .6s calc(var(--i)*70ms),border-color .25s,box-shadow .25s;}
+.m-card.in:hover{border-color:var(--teal);box-shadow:0 12px 28px rgba(28,36,50,.1);transform:translateY(-4px);transition-delay:0s;}
+.m-seal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--slate);color:#fff;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.5px;box-shadow:0 0 0 3px var(--white),0 0 0 4.5px var(--slate);transition:transform .5s cubic-bezier(.2,.9,.3,1.3);}
+.m-card:hover .m-seal{transform:rotate(-8deg) scale(1.06);}
+.m-tick{color:var(--teal);font-weight:700;}
+.m-card--wip{background:var(--amber-light);border:1px dashed var(--amber);}
+.m-card--wip .m-seal{background:var(--white);color:var(--amber);box-shadow:none;border:2px dashed var(--amber);}
+.m-tag{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--amber);}
+@media(max-width:1100px){.m-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){
+  .skillz .g-tabs{display:grid;grid-template-columns:1fr 1fr;}
+  .skillz .g-tabs button{grid-template-columns:10px 1fr;padding:12px;transform:none!important;}
+  .skillz .g-who{font-size:.84rem;line-height:1.25;}
+  .s-n{display:none;}
+  .s-panel{padding:28px 22px;min-height:0;}
+  .m-grid{grid-template-columns:1fr;}
+  .m-head{margin-top:44px;}
+}
+@media(prefers-reduced-motion:reduce){.s-chips li{animation:none;}.m-card{transition:none;}}
+
+/* two "working towards" cards side by side */
+.fc-grid{grid-template-columns:repeat(6,1fr);}
+.fc{grid-column:span 2;}
+.fc--wip{grid-column:span 3;height:auto;aspect-ratio:auto;min-height:104px;}
+.fc--wip .fc-f{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;}
+.fc--wip .fc-k{order:0;}
+
 </style>
 </head>
 <body>
@@ -1234,8 +1276,14 @@ a.band-stat .band-s{color:#8fd3c6;}
               <span class="fc-b"><strong>Working towards Fellowship</strong><em>FHEA</em><span>Higher Education Teaching &amp; Learning</span></span>
             </span>
           </button>
+          <button type="button" class="fc fc--wip" aria-pressed="false" style="--i:7">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">In progress</span><span class="fc-ab">FCIOB</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Working towards Fellowship</strong><em>FCIOB</em><span>Chartered Institute of Building</span></span>
+            </span>
+          </button>
         </div>
-        <a class="creds-more" href="#skills">Skills and all memberships <span aria-hidden="true">→</span></a>
+        <a class="creds-more" href="#skills">See my skills <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -1789,93 +1837,44 @@ a.band-stat .band-s{color:#8fd3c6;}
 <!-- SKILLS -->
 <section id="skills">
   <div class="section-wrap">
-    <div class="section-eyebrow reveal">Competencies</div>
-    <h2 class="section-h2 reveal">Skills &amp;<br><em>Expertise</em></h2>
-    <div class="skills-grid">
-      <div class="reveal">
-        <div class="skill-block-lbl">Technical Proficiency</div>
-        <div class="chip-group">
-          <span class="chip">Civil &amp; Geotechnical Engineering</span>
-          <span class="chip">Site Supervision &amp; Leadership</span>
-          <span class="chip">Project Management</span>
-          <span class="chip">Risk Assessment</span>
-          <span class="chip">Digital Twin &amp; IoT</span>
-          <span class="chip">HS&amp;E Management</span>
-          <span class="chip">Quality Assurance</span>
-          <span class="chip">Stakeholder Engagement</span>
-          <span class="chip">BIM</span>
-        </div>
-        <div class="skill-block-lbl">Tools &amp; Software</div>
-        <div class="chip-group">
-          <span class="chip">AutoCAD 2D</span>
-          <span class="chip">Primavera P6</span>
-          <span class="chip">ETABS</span>
-          <span class="chip">SketchUp 3D</span>
-          <span class="chip">MATLAB</span>
-          <span class="chip">Procore</span>
-          <span class="chip">Moodle</span>
-          <span class="chip">Microsoft Office Suite</span>
-        </div>
-        <div class="skill-block-lbl">Education &amp; Mentoring</div>
-        <div class="chip-group">
-          <span class="chip">Curriculum Development</span>
-          <span class="chip">SCORM Package Design</span>
-          <span class="chip">Student Mentoring</span>
-          <span class="chip">Academic Assessment</span>
-          <span class="chip">Employability Coaching</span>
-          <span class="chip">Gamified Learning</span>
-          <span class="chip">NCUK Foundation Teaching</span>
-        </div>
+    <div class="svc-intro-grid">
+      <div>
+        <div class="section-eyebrow reveal">Competencies</div>
+        <h2 class="section-h2 reveal">Skills &amp;<br><em>Expertise</em></h2>
       </div>
-      <div class="reveal rd1">
-        <div class="skill-block-lbl">Areas of Knowledge</div>
-        <div class="chip-group">
-          <span class="chip">WEF Nexus Research</span>
-          <span class="chip">CDM Regulations</span>
-          <span class="chip">BTEC / HNC Programmes</span>
-          <span class="chip">Ofqual &amp; NOCN Frameworks</span>
-          <span class="chip">EU Policy &amp; Governance</span>
-          <span class="chip">IoT &amp; AI Technologies</span>
-          <span class="chip">Resilient Infrastructure</span>
-          <span class="chip">UK Higher Education</span>
-          <span class="chip">Construction Materials &amp; Testing</span>
+      <p class="svc-intro-p reveal rd1">Ten years across construction sites, classrooms and research. <strong>Pick an area to see what sits inside it.</strong></p>
+    </div>
+    <div class="guide skillz reveal">
+      <div class="g-tabs" role="tablist" aria-label="Skill areas" aria-orientation="vertical">
+        <button type="button" role="tab" id="st-0" aria-controls="sp-0" aria-selected="true" style="--c:#c9731f"><i></i><span class="g-who">Technical Proficiency</span><span class="s-n">9</span></button>
+        <button type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="false" tabindex="-1" style="--c:#64748f"><i></i><span class="g-who">Tools &amp; Software</span><span class="s-n">8</span></button>
+        <button type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1" style="--c:#1f9a85"><i></i><span class="g-who">Education &amp; Mentoring</span><span class="s-n">7</span></button>
+        <button type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1" style="--c:#3f7fd0"><i></i><span class="g-who">Areas of Knowledge</span><span class="s-n">9</span></button>
+      </div>
+      <div class="g-panels">
+        <div class="s-panel" role="tabpanel" id="sp-0" aria-labelledby="st-0" style="--c:#c9731f">
+          <span class="g-big" aria-hidden="true">09</span>
+          <div class="g-kicker">What I do on site and in design</div>
+          <h3 class="g-title">Technical Proficiency</h3>
+          <ul class="s-chips"><li style="--i:0">Civil &amp; Geotechnical Engineering</li><li style="--i:1">Site Supervision &amp; Leadership</li><li style="--i:2">Project Management</li><li style="--i:3">Risk Assessment</li><li style="--i:4">Digital Twin &amp; IoT</li><li style="--i:5">HS&amp;E Management</li><li style="--i:6">Quality Assurance</li><li style="--i:7">Stakeholder Engagement</li><li style="--i:8">BIM</li></ul>
         </div>
-        <div class="skill-block-lbl">Professional Memberships</div>
-        <div class="mem-card">
-          <div class="mem-icon">🏛️</div>
-          <div>
-            <div class="mem-name">GMICE</div>
-            <div class="mem-sub">Graduate Member — Institution of Civil Engineers, UK</div>
-          </div>
+        <div class="s-panel" role="tabpanel" id="sp-1" aria-labelledby="st-1" hidden style="--c:#64748f">
+          <span class="g-big" aria-hidden="true">08</span>
+          <div class="g-kicker">What I work with</div>
+          <h3 class="g-title">Tools &amp; Software</h3>
+          <ul class="s-chips"><li style="--i:0">AutoCAD 2D</li><li style="--i:1">Primavera P6</li><li style="--i:2">ETABS</li><li style="--i:3">SketchUp 3D</li><li style="--i:4">MATLAB</li><li style="--i:5">Procore</li><li style="--i:6">Moodle</li><li style="--i:7">Microsoft Office Suite</li></ul>
         </div>
-        <div class="mem-card">
-          <div class="mem-icon">🏛️</div>
-          <div>
-            <div class="mem-name">GradIStructE</div>
-            <div class="mem-sub">Graduate Member — Institution of Structural Engineers, UK</div>
-          </div>
+        <div class="s-panel" role="tabpanel" id="sp-2" aria-labelledby="st-2" hidden style="--c:#1f9a85">
+          <span class="g-big" aria-hidden="true">07</span>
+          <div class="g-kicker">How I teach and support</div>
+          <h3 class="g-title">Education &amp; Mentoring</h3>
+          <ul class="s-chips"><li style="--i:0">Curriculum Development</li><li style="--i:1">SCORM Package Design</li><li style="--i:2">Student Mentoring</li><li style="--i:3">Academic Assessment</li><li style="--i:4">Employability Coaching</li><li style="--i:5">Gamified Learning</li><li style="--i:6">NCUK Foundation Teaching</li></ul>
         </div>
-        <div class="mem-card">
-          <div class="mem-icon">🏗️</div>
-          <div>
-            <div class="mem-name">CIOB — Educator Pathway</div>
-            <div class="mem-sub">Member — Chartered Institute of Building, UK</div>
-          </div>
-        </div>
-        <div class="mem-card">
-          <div class="mem-icon">📋</div>
-          <div>
-            <div class="mem-name">CSCS White Card</div>
-            <div class="mem-sub">Academically Qualified Person — Construction Skills</div>
-          </div>
-        </div>
-        <div class="cert-progress">
-          <div class="cert-progress-dot"></div>
-          <div class="cert-progress-text">🏗️ Working towards FCIOB — Fellowship of the Chartered Institute of Building</div>
-        </div>
-        <div class="cert-progress" style="margin-top:8px;">
-          <div class="cert-progress-dot"></div>
-          <div class="cert-progress-text">🎓 FHEA in progress — Fellowship in Higher Education Teaching &amp; Learning</div>
+        <div class="s-panel" role="tabpanel" id="sp-3" aria-labelledby="st-3" hidden style="--c:#3f7fd0">
+          <span class="g-big" aria-hidden="true">09</span>
+          <div class="g-kicker">What I know in depth</div>
+          <h3 class="g-title">Areas of Knowledge</h3>
+          <ul class="s-chips"><li style="--i:0">WEF Nexus Research</li><li style="--i:1">CDM Regulations</li><li style="--i:2">BTEC / HNC Programmes</li><li style="--i:3">Ofqual &amp; NOCN Frameworks</li><li style="--i:4">EU Policy &amp; Governance</li><li style="--i:5">IoT &amp; AI Technologies</li><li style="--i:6">Resilient Infrastructure</li><li style="--i:7">UK Higher Education</li><li style="--i:8">Construction Materials &amp; Testing</li></ul>
         </div>
       </div>
     </div>
@@ -2240,6 +2239,18 @@ function resetForm(){
 
 // credential flip cards
 document.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+
+// skills area chooser
+(function(){
+  const st=[...document.querySelectorAll('.skillz [role=tab]')];
+  function sel(tab,focus){st.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;}); if(focus) tab.focus();}
+  st.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));
+    t.addEventListener('keydown',e=>{let j=null;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight') j=(i+1)%st.length;
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft') j=(i-1+st.length)%st.length;
+      if(e.key==='Home') j=0; if(e.key==='End') j=st.length-1;
+      if(j!==null){e.preventDefault();sel(st[j],true);}});});
+})();
 </script>
 </body>
 </html>
