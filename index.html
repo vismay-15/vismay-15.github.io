@@ -659,6 +659,355 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
   .stat-num{font-size:1.4rem;}
   .proj-highlight{order:-1;}
 }
+
+/* ═════════ HOMEPAGE REDESIGN (matches WEF Nexus pages) ═════════ */
+.nav-links a.is-active{color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal);}
+@media(max-width:1280px){.role-extra{display:none;}.nav-links a{padding:6px 10px;}.nav-cta{margin-left:10px;}}
+@media(max-width:1080px){nav{padding:0 20px;}.nav-links{display:none;}.hamburger{display:flex;}.mobile-nav{display:block;}}
+.read-bar{position:fixed;top:64px;left:0;right:0;height:3px;z-index:498;pointer-events:none;}
+.read-bar span{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#1f6fb2 0 20%,#d9930f 20% 40%,#4e8a3a 40% 60%,#138a7e 60% 80%,#7a5ba6 80% 100%);}
+section[id]{scroll-margin-top:64px;}
+.section-h2{font-size:clamp(2.3rem,4vw,3.6rem);}
+.section-wrap,.contact-wrap{max-width:1320px;margin:0 auto;}
+
+/* hero */
+#hero.h2{min-height:calc(100vh - 60px);padding:64px 0 0;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;background:var(--off);max-width:none;}
+.h2-left{padding:72px 40px 72px max(56px,calc((100vw - 1320px)/2 + 56px));}
+.h2-left>*{animation:heroIn .75s ease both;}
+.h2-left>*:nth-child(2){animation-delay:.08s;}.h2-left>*:nth-child(3){animation-delay:.16s;}.h2-left>*:nth-child(4){animation-delay:.24s;}.h2-left>*:nth-child(5){animation-delay:.32s;}.h2-left>*:nth-child(6){animation-delay:.4s;}.h2-left>*:nth-child(7){animation-delay:.48s;}
+#hero.h2 .hero-h1{font-size:clamp(3.4rem,7vw,6.6rem);margin:10px 0 18px;}
+.h2-line{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.6vw,2.3rem);color:var(--ink);margin-bottom:22px;line-height:1.2;}
+.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;}
+.rot-w{grid-area:1/1;font-style:italic;color:var(--teal);opacity:0;transform:translateY(70%);transition:opacity .5s,transform .5s;}
+.rot-w.is-on{opacity:1;transform:none;}
+.rot-w.is-out{opacity:0;transform:translateY(-70%);}
+#hero.h2 .hero-desc{max-width:580px;margin-bottom:24px;font-size:1.02rem;}
+#hero.h2 .hero-badges{margin-bottom:30px;}
+.h2-right{padding:48px max(56px,calc((100vw - 1320px)/2 + 56px)) 48px 24px;display:flex;flex-direction:column;align-items:center;gap:18px;animation:heroIn .9s .2s ease both;}
+.orbit{position:relative;width:min(380px,78%);aspect-ratio:1;animation:floaty 7s ease-in-out infinite;}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.orbit-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.orbit-spin{transform-origin:160px 160px;animation:spin 80s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.arc{fill:none;stroke:var(--c);stroke-width:14;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:arcIn 1.1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.22s);}
+@keyframes arcIn{to{stroke-dashoffset:0;}}
+.orbit-photo{position:absolute;inset:9.5%;width:81%;height:81%;border-radius:50%;object-fit:cover;object-position:50% 22%;box-shadow:0 18px 50px rgba(28,36,50,.22);border:5px solid var(--white);}
+.orbit-key{list-style:none;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+.orbit-key li{display:flex;align-items:center;gap:7px;font-size:.82rem;}
+.orbit-key i{width:10px;height:10px;border-radius:50%;}
+.orbit-key a{color:var(--ink-mid);text-decoration:none;font-weight:500;border-bottom:1px solid transparent;}
+.orbit-key a:hover{color:var(--teal);border-color:currentColor;}
+.h2-meta{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink-light);text-align:center;line-height:1.9;}
+
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--white);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.marquee-track{display:flex;gap:40px;width:max-content;animation:marq 55s linear infinite;}
+.marquee:hover .marquee-track{animation-play-state:paused;}
+.marquee-track span{display:inline-flex;align-items:center;gap:12px;font-size:1.02rem;color:var(--ink-mid);white-space:nowrap;}
+.marquee-track i{width:7px;height:7px;border-radius:50%;}
+@keyframes marq{to{transform:translateX(-50%);}}
+
+/* dark numbers band */
+.band{background:var(--slate);color:var(--white);padding:56px 56px;}
+.band-grid{max-width:1208px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.band-stat{display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(255,255,255,.15);padding-left:20px;color:inherit;text-decoration:none;transition:border-color .25s;}
+a.band-stat:hover{border-color:#fff;}
+.band-n{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;font-variant-numeric:tabular-nums;}
+.band-l{font-weight:600;font-size:1rem;}
+.band-s{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+a.band-stat .band-s{color:#8fd3c6;}
+
+/* about: dark role panel */
+#about .hat-panel{background:var(--slate);border:0;border-top:3px solid var(--teal-mid);color:#fff;position:relative;overflow:hidden;}
+#about .hat-panel p{color:rgba(255,255,255,.72);}
+#about .hat-panel p strong{color:#fff;}
+#about .hat-stats{border-top-color:rgba(255,255,255,.14);}
+#about .hs-n{color:#fff;}
+#about .hs-l{color:rgba(255,255,255,.55);}
+#about .hat-link{color:#8fd3c6;}
+
+/* guidance chooser */
+.guide{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:stretch;}
+.g-tabs{display:flex;flex-direction:column;gap:6px;}
+.g-tabs button{font:inherit;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;text-align:left;padding:15px 18px;background:var(--white);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--ink);transition:background .2s,border-color .2s,transform .2s,color .2s;}
+.g-tabs button:hover{border-color:var(--teal);transform:translateX(4px);}
+.g-tabs button:focus-visible,.tool-filters button:focus-visible,.g-cta:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.g-num{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--ink-light);}
+.g-who{font-size:1rem;font-weight:500;}
+.g-tag{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);background:var(--teal-light);padding:3px 9px;border-radius:3px;}
+.g-tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff;transform:translateX(4px);}
+.g-tabs button[aria-selected="true"] .g-num{color:rgba(255,255,255,.6);}
+.g-tabs button[aria-selected="true"] .g-tag{background:rgba(255,255,255,.16);color:#fff;}
+.g-panels{display:grid;}
+.g-panel{grid-area:1/1;background:var(--slate);color:#fff;border-radius:8px;padding:40px 40px 36px;position:relative;overflow:hidden;display:flex;flex-direction:column;animation:hatIn .45s ease both;}
+.g-panel[hidden]{display:none;}
+.g-big{position:absolute;right:18px;top:-18px;font-family:'Playfair Display',serif;font-size:10rem;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;}
+.g-kicker{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:#8fd3c6;margin-bottom:10px;}
+.g-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:400;line-height:1.15;margin-bottom:14px;}
+.g-desc{font-size:.95rem;line-height:1.8;color:rgba(255,255,255,.72);font-weight:300;max-width:52ch;}
+.g-pts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px;}
+.g-pts li{font-size:.76rem;padding:6px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);}
+.g-cta{margin-top:auto;align-self:flex-start;background:#fff;color:var(--slate);padding:12px 22px;border-radius:4px;font-size:.78rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s;}
+.g-cta:hover{background:var(--teal-light);color:var(--teal);}
+.g-cta span{display:inline-block;transition:transform .2s;}
+.g-cta:hover span{transform:translateX(4px);}
+.svc-intro-p strong{color:var(--ink);font-weight:600;}
+
+/* projects */
+.proj-card,.proj-highlight{transition:background .2s,transform .3s,box-shadow .3s;}
+.projects-grid>.proj-card:not(.proj-feature):hover,.proj-highlight:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(28,36,50,.12);position:relative;z-index:1;}
+
+/* tools */
+#tools{background:var(--white);}
+.tool-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+.tool-filters{display:flex;flex-wrap:wrap;gap:8px;}
+.tool-filters button{font:inherit;font-size:.8rem;padding:8px 14px;border:1px solid var(--border-mid);border-radius:999px;background:var(--white);color:var(--ink-mid);cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
+.tool-filters button b{font-family:'DM Mono',monospace;font-weight:400;font-size:.66rem;color:var(--ink-light);margin-left:4px;}
+.tool-filters button:hover{border-color:var(--teal);color:var(--teal);}
+.tool-filters button[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#fff;}
+.tool-filters button[aria-pressed="true"] b{color:rgba(255,255,255,.6);}
+.tool-count{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink-light);}
+#tools .tools-grid{gap:16px;background:none;border:0;}
+#tools .tool-card{border:1px solid var(--border);border-radius:8px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;animation:hatIn .45s ease both;}
+#tools .tool-card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--tc,var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+#tools .tool-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(28,36,50,.13);border-color:var(--border-mid);background:var(--white);}
+#tools .tool-card:hover::before{transform:scaleX(1);}
+#tools .tool-card[hidden]{display:none;}
+#tools .tool-card[data-cat="materials"]{--tc:#2a62a8;}
+#tools .tool-card[data-cat="construction"]{--tc:var(--amber);}
+#tools .tool-card[data-cat="sustainability"]{--tc:#4e8a3a;}
+#tools .tool-card[data-cat="maths"]{--tc:#7a5ba6;}
+#tools .tool-icon{font-size:1.9rem;transition:transform .35s;}
+#tools .tool-card:hover .tool-icon{transform:scale(1.2) rotate(-6deg);}
+#tools .tool-title{font-size:1.02rem;}
+
+/* research */
+.pub-item{transition:background .2s,padding-left .25s;}
+.pub-item:hover{padding-left:36px;}
+.nexus-cta{display:grid;grid-template-columns:1fr auto;gap:6px 32px;align-items:center;margin-top:28px;background:var(--slate);color:#fff;text-decoration:none;padding:32px 36px;border-radius:8px;position:relative;overflow:hidden;transition:box-shadow .3s,transform .3s;}
+.nexus-cta::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#1f6fb2 0 20%,#d9930f 20% 40%,#4e8a3a 40% 60%,#138a7e 60% 80%,#7a5ba6 80% 100%);}
+.nexus-cta:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(28,36,50,.25);}
+.nc-eyebrow{grid-column:1;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:#8fd3c6;}
+.nc-title{grid-column:1;font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.2;}
+.nc-sub{grid-column:1;font-size:.82rem;color:rgba(255,255,255,.6);}
+.nc-go{grid-column:2;grid-row:1/4;background:#fff;color:var(--slate);padding:12px 20px;border-radius:4px;font-size:.76rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;}
+.nc-go span{display:inline-block;transition:transform .2s;}
+.nexus-cta:hover .nc-go span{transform:translateX(4px);}
+
+/* skills */
+.chip{border-radius:999px;transition:all .2s,transform .2s;}
+.chip:hover{transform:translateY(-2px);}
+.mem-card{transition:border-color .2s,transform .25s;}
+.mem-card:hover{transform:translateX(4px);}
+
+@media(max-width:900px){
+  #hero.h2{grid-template-columns:1fr;min-height:0;}
+  .h2-left{padding:40px 24px 24px;}
+  .h2-right{padding:8px 24px 44px;order:-1;padding-top:36px;}
+  .orbit{width:min(250px,64%);}
+  #hero.h2 .hero-h1{font-size:clamp(3rem,15vw,4.2rem);}
+  .band{padding:40px 24px;}
+  .band-grid{grid-template-columns:1fr 1fr;gap:28px 16px;}
+  .guide{grid-template-columns:1fr;}
+  .g-tabs button{grid-template-columns:26px 1fr;padding:13px 14px;}
+  .g-tag{display:none;}
+  .g-panel{padding:28px 22px;}
+  .g-big{font-size:7rem;}
+  .nexus-cta{grid-template-columns:1fr;padding:28px 22px;}
+  .nc-go{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px;}
+  .tool-filters button{font-size:.74rem;padding:7px 11px;}
+  .pub-item:hover{padding-left:28px;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .orbit,.orbit-spin,.marquee-track,.h2-left>*,.h2-right,.g-panel,#tools .tool-card{animation:none;}
+  .arc{animation:none;stroke-dashoffset:0;}
+  .marquee-track{flex-wrap:wrap;width:auto;justify-content:center;gap:10px 28px;padding:0 24px;}
+  .rot-w{transition:none;}
+  .reveal{opacity:1;transform:none;transition:none;}
+  .read-bar{display:none;}
+}
+
+/* tools: dropdown instead of a wall of cards */
+.has-drop{position:relative;}
+.caret{font-size:.6rem;margin-left:2px;}
+.drop{list-style:none;position:absolute;top:100%;left:0;min-width:330px;background:var(--white);border:1px solid var(--border);border-top:3px solid var(--teal);box-shadow:0 18px 40px rgba(28,36,50,.16);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:600;}
+.has-drop:hover .drop,.has-drop:focus-within .drop{opacity:1;visibility:visible;transform:none;}
+.drop li a{border:0!important;text-transform:none;letter-spacing:0;font-size:.84rem;font-weight:400;padding:8px 18px;color:var(--ink-mid);}
+.drop li a:hover,.drop li a:focus-visible{background:var(--teal-light);color:var(--teal);}
+.drop-h{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-light);padding:10px 18px 4px;}
+.drop-all{border-top:1px solid var(--border);margin-top:8px;padding-top:4px;}
+.drop-all a{font-weight:600!important;color:var(--teal)!important;}
+.has-drop:has(.drop-all a.is-active)>a{color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal);}
+.drop a.is-active{box-shadow:none;}
+.tool-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;}
+.tool-pick label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-mid);}
+.tool-select{position:relative;flex:1;min-width:260px;max-width:520px;}
+.tool-select::after{content:'▾';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--teal);pointer-events:none;}
+.tool-select select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:.98rem;font-weight:500;color:var(--ink);background:var(--white);border:1px solid var(--border-mid);border-radius:6px;padding:14px 44px 14px 16px;cursor:pointer;transition:border-color .2s,box-shadow .2s;}
+.tool-select select:hover{border-color:var(--teal);}
+.tool-select select:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+#tools .tools-grid{display:block;}
+#tools .tool-card{display:grid;grid-template-columns:auto 1fr auto;gap:8px 28px;align-items:center;padding:32px 34px;}
+#tools .tool-card[hidden]{display:none;}
+#tools .tool-card::before{transform:scaleX(1);}
+#tools .tool-card:hover{transform:none;}
+#tools .tool-card-top{grid-row:1/5;flex-direction:column-reverse;align-items:center;gap:14px;margin:0;}
+#tools .tool-icon{font-size:3.4rem;}
+#tools .tool-meta{align-items:center;}
+#tools .tool-title{grid-column:2;font-size:1.5rem;margin:0;}
+#tools .tool-desc{grid-column:2;font-size:.9rem;margin:0;max-width:70ch;}
+#tools .tool-card .proj-tags{grid-column:2;margin:4px 0 0!important;}
+#tools .tool-btn{grid-column:3;grid-row:1/5;align-self:center;margin:0;padding:14px 24px;white-space:nowrap;}
+@media(max-width:900px){
+  #tools .tool-card{grid-template-columns:1fr;padding:24px 20px;gap:12px;}
+  #tools .tool-card-top{grid-row:auto;flex-direction:row;justify-content:space-between;}
+  #tools .tool-icon{font-size:2.2rem;}
+  #tools .tool-title,#tools .tool-desc,#tools .tool-card .proj-tags,#tools .tool-btn{grid-column:1;grid-row:auto;}
+  #tools .tool-title{font-size:1.2rem;}
+  .tool-select{min-width:100%;}
+}
+
+/* ═════════ ABOUT v3: career tower scroll story ═════════ */
+#about .about-grid{grid-template-columns:1.15fr .85fr;gap:56px;margin-top:44px;}
+.about-side{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:26px 26px 24px;}
+.about-side .expertise-cells{margin-top:0;}
+.j-head{margin-top:96px;max-width:640px;}
+.j-h3{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.1;color:var(--ink);}
+.j-h3 em{font-style:italic;color:var(--teal);}
+.j-head p{margin-top:12px;font-size:1rem;color:var(--ink-mid);font-weight:300;}
+.journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start;}
+.j-fig{position:sticky;top:92px;height:calc(100vh - 120px);max-height:680px;min-height:460px;background:var(--slate);border-radius:14px;color:#fff;padding:28px 30px 22px;display:flex;flex-direction:column;overflow:hidden;background-image:radial-gradient(circle at 30% 70%,rgba(31,154,133,.18),transparent 55%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px;}
+.j-count{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:#8fd3c6;}
+.j-year{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;margin-top:6px;}
+.j-role{font-size:.95rem;color:rgba(255,255,255,.7);margin-top:2px;min-height:1.5em;}
+.j-svg{flex:1;min-height:0;align-self:flex-start;height:100%;max-width:100%;overflow:visible;margin-top:8px;}
+.j-base .f-t{fill:#3a465c;}.j-base .f-l{fill:#2a3447;}.j-base .f-r{fill:#222b3b;}
+.fl{cursor:pointer;outline:none;}
+.fl-box{opacity:0;transform:translateY(-46px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.9,.3,1.15);}
+.fl.is-built .fl-box{opacity:1;transform:none;}
+.f-t{fill:color-mix(in srgb,var(--c) 72%,#fff);}
+.f-l{fill:var(--c);}
+.f-r{fill:color-mix(in srgb,var(--c) 68%,#000);}
+.fl polygon{stroke:rgba(255,255,255,.28);stroke-width:.8;stroke-linejoin:round;transition:filter .3s;}
+.f-w line{stroke:rgba(255,255,255,.34);stroke-width:5;stroke-linecap:butt;}
+.fl:not(.is-active).is-built .fl-box{filter:saturate(.55) brightness(.8);}
+.fl.is-active polygon{stroke:#fff;stroke-width:1.6;}
+.fl.is-active .f-w line{stroke:#ffe9a8;}
+.fl-lab{font-family:'DM Sans',sans-serif;font-size:11.5px;fill:rgba(255,255,255,.5);opacity:0;transition:opacity .4s,fill .3s;}
+.fl-yr{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.5px;}
+.fl.is-built .fl-lab{opacity:1;}
+.fl.is-active .fl-lab{fill:#fff;font-weight:600;}
+.fl:hover .fl-lab,.fl:focus-visible .fl-lab{fill:#fff;}
+.j-beacon{opacity:0;transition:opacity .5s .4s;}
+.j-fig.is-top .j-beacon{opacity:1;}
+.j-beacon line{stroke:rgba(255,255,255,.6);stroke-width:1.5;}
+.j-beacon circle{fill:#ff6b5a;animation:beacon 1.4s ease-in-out infinite;}
+@keyframes beacon{50%{opacity:.25;}}
+.j-key{display:flex;gap:14px;flex-wrap:wrap;font-size:.7rem;color:rgba(255,255,255,.6);margin-top:10px;}
+.j-key span{display:inline-flex;align-items:center;gap:6px;}
+.j-key span::before{content:'';width:9px;height:9px;border-radius:2px;background:var(--c);}
+.j-step{min-height:64vh;display:flex;align-items:center;}
+.j-step:first-child{min-height:50vh;align-items:flex-start;padding-top:8vh;}
+.j-step:last-child{min-height:70vh;}
+.j-card{width:100%;background:var(--white);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:8px;padding:26px 28px;opacity:.38;transform:scale(.97);transform-origin:left center;transition:opacity .4s,transform .4s,box-shadow .4s;}
+.j-step.is-active .j-card{opacity:1;transform:none;box-shadow:0 18px 44px rgba(28,36,50,.12);}
+.j-kick{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink-light);display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.j-kick i{width:9px;height:9px;border-radius:2px;background:var(--c);}
+.j-card h4{font-family:'Playfair Display',serif;font-weight:600;font-size:1.4rem;line-height:1.2;color:var(--ink);}
+.j-org{font-size:.82rem;color:var(--teal);font-weight:500;margin:4px 0 12px;}
+.j-card p{font-size:.93rem;line-height:1.75;color:var(--ink-mid);font-weight:300;}
+.j-card p a{color:var(--teal);font-weight:600;}
+.j-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.j-card li{font-size:.72rem;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);}
+@media(max-width:1180px){.fl-lab{display:none;}.j-svg{align-self:center;}}
+@media(max-width:900px){
+  #about .about-grid{grid-template-columns:1fr;gap:28px;}
+  .j-head{margin-top:64px;}
+  .journey{grid-template-columns:1fr;gap:0;}
+  .j-fig{top:64px;height:236px;min-height:0;z-index:2;margin:0 -24px;border-radius:0;flex-direction:row;align-items:center;padding:16px 24px;gap:8px;box-shadow:0 10px 24px rgba(28,36,50,.25);}
+  .j-hud{flex:1;min-width:0;}
+  .j-year{font-size:1.5rem;}
+  .j-role{font-size:.82rem;}
+  .j-svg{flex:0 0 auto;height:100%;width:auto;margin:0;}
+  .j-key{display:none;}
+  .j-steps{position:relative;z-index:1;}
+  .j-step,.j-step:last-child{min-height:58vh;}
+  .j-step:first-child{min-height:44vh;padding-top:28px;}
+  .j-card{padding:22px 20px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .fl-box{opacity:1;transform:none;transition:none;}
+  .fl-lab{opacity:1;}
+  .j-beacon{opacity:1;}.j-beacon circle{animation:none;}
+  .j-step,.j-step:first-child,.j-step:last-child{min-height:0;padding:10px 0;}
+  .j-card{opacity:1;transform:none;transition:none;}
+  .fl:not(.is-active).is-built .fl-box{filter:none;}
+}
+
+/* logo: VL as a truss over water */
+.nav-mark{flex-shrink:0;}
+.lg-w{animation:lgWave 3.2s linear infinite;animation-play-state:paused;}
+.nav-brand:hover .lg-w,.nav-brand:focus-visible .lg-w{animation-play-state:running;}
+@keyframes lgWave{to{transform:translateX(26px);}}
+.lg-n circle{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.2,.9,.3,1.5);}
+.nav-brand:hover .lg-n circle{transform:scale(1.25);}
+@media(prefers-reduced-motion:reduce){.lg-w{animation:none;}.lg-n circle{transition:none;}}
+
+
+/* credentials wall */
+.about-side{padding:26px 24px 22px;}
+.cq-head{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--ink);margin-bottom:6px;}
+.cq-lbl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-light);margin:16px 0 6px;}
+.cq-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.cq{--c:var(--slate-mid);display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:14px;padding:9px 12px 9px 9px;border:1px solid var(--border);border-radius:10px;background:var(--off);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s,opacity .5s;transition-delay:0s,0s,0s,0s,calc(var(--i)*70ms);}
+.cq--deg{--c:var(--teal);}
+.cq--wip{--c:var(--amber);border-style:dashed;background:var(--amber-light);}
+.reveal:not(.in) .cq{opacity:0;}
+.cq:hover{transform:translateX(5px);border-color:var(--c);background:var(--white);box-shadow:0 8px 20px rgba(28,36,50,.08);}
+.cq-m{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:'DM Mono',monospace;font-size:.62rem;font-weight:500;letter-spacing:.5px;color:#fff;background:var(--c);box-shadow:0 0 0 3px var(--white),0 0 0 4.5px var(--c);transition:transform .5s cubic-bezier(.2,.9,.3,1.3);}
+.cq:hover .cq-m{transform:rotate(-8deg) scale(1.08);}
+.cq--wip .cq-m{background:var(--white);color:var(--amber);box-shadow:none;border:2px dashed var(--amber);animation:wipSpin 14s linear infinite;}
+@keyframes wipSpin{to{transform:rotate(360deg);}}
+.cq--wip .cq-m{position:relative;}
+.cq-t{display:flex;flex-direction:column;min-width:0;}
+.cq-t strong{font-size:.92rem;font-weight:600;color:var(--ink);line-height:1.25;}
+.cq-t span{font-size:.72rem;color:var(--ink-light);line-height:1.35;}
+.cq-s{font-size:.8rem;color:var(--c);font-weight:700;}
+.cq--wip .cq-s{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:1.2px;text-transform:uppercase;font-weight:500;}
+.about-side .creds-more{margin-top:16px;}
+@media(prefers-reduced-motion:reduce){.cq--wip .cq-m{animation:none;}.cq{transition:none;}.reveal:not(.in) .cq{opacity:1;}}
+
+/* credentials: flip cards on a dark panel */
+.about-side--dark{background:var(--slate);border:0;border-radius:14px;padding:28px 26px 24px;color:#fff;background-image:radial-gradient(circle at 85% 0%,rgba(31,154,133,.28),transparent 55%);}
+.about-side--dark .cq-head{color:#fff;margin:0;}
+.fc-note{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin:6px 0 18px;}
+.about-side--dark .creds-more{color:#8fd3c6;margin-top:18px;}
+.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.fc{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;aspect-ratio:1/1.08;perspective:700px;--c:#3a465c;transition:opacity .5s calc(var(--i)*70ms),transform .5s calc(var(--i)*70ms);}
+.reveal:not(.in) .fc{opacity:0;transform:translateY(14px);}
+.fc--deg{--c:#147564;}
+.fc--wip{--c:#b55e0e;grid-column:span 3;aspect-ratio:auto;height:92px;}
+.fc-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+.fc:hover .fc-in,.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg);}
+.fc:focus-visible{outline:2px solid #ffd27a;outline-offset:3px;border-radius:12px;}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:12px;}
+.fc-f{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 100%,#fff 0%),color-mix(in srgb,var(--c) 70%,#000));border:1px solid rgba(255,255,255,.14);justify-content:space-between;text-align:left;}
+.fc-k{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.65);}
+.fc-ab{font-family:'Playfair Display',serif;font-size:1.7rem;line-height:1.05;color:#fff;}
+.fc--sm .fc-ab{font-size:1.12rem;}
+.fc-hint{position:absolute;right:10px;top:8px;font-size:.8rem;color:rgba(255,255,255,.4);}
+.fc-b{background:#fff;color:var(--ink);transform:rotateY(180deg);justify-content:center;gap:3px;text-align:left;border-top:4px solid var(--c);}
+.fc-b strong{font-size:.8rem;line-height:1.2;font-weight:600;}
+.fc-b em{font-style:normal;font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);}
+.fc-b span{font-size:.68rem;line-height:1.3;color:var(--ink-light);}
+.fc--wip .fc-f{flex-direction:row;align-items:center;gap:16px;justify-content:flex-start;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 12px,transparent 12px 24px),linear-gradient(150deg,#b55e0e,#7c3f08);background-size:34px 34px,auto;animation:wipMove 1.6s linear infinite;}
+@keyframes wipMove{to{background-position:34px 0,0 0;}}
+.fc--wip .fc-k{order:2;background:rgba(0,0,0,.28);padding:5px 10px;border-radius:999px;color:#fff;}
+.fc--wip .fc-b{flex-direction:column;}
+@media(max-width:420px){.fc-ab{font-size:1.35rem;}.fc--sm .fc-ab{font-size:.92rem;}.fc-f,.fc-b{padding:9px;}.fc-b strong{font-size:.7rem;}.fc-b span{font-size:.6rem;}}
+@media(prefers-reduced-motion:reduce){.fc-in{transition:none;}.fc--wip .fc-f{animation:none;}.fc{transition:none;}.reveal:not(.in) .fc{opacity:1;transform:none;}}
+
 </style>
 </head>
 <body>
@@ -666,7 +1015,7 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-brand">
-    <div class="nav-logo">VL</div>
+    <svg class="nav-mark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><defs><clipPath id="lgc"><rect x="4" y="50" width="56" height="14"/></clipPath></defs><path d="M6 48H58" stroke="#1c2432" stroke-width="4" stroke-linecap="round"/><path d="M10 14 24 46 38 14" fill="none" stroke="#0d7a68" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 14V46" stroke="#1c2432" stroke-width="5" stroke-linecap="round"/><path d="M10 14H46" stroke="#1c2432" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><path d="M24 46 46 14" stroke="#1c2432" stroke-width="2.2" opacity=".55"/><g class="lg-n" fill="#c9731f"><circle cx="10" cy="14" r="4"/><circle cx="38" cy="14" r="4"/><circle cx="24" cy="47" r="4"/><circle cx="46" cy="14" r="4"/><circle cx="46" cy="47" r="4"/></g><g clip-path="url(#lgc)"><path class="lg-w" d="M-20 57q6.500-5 13 0t13 0 13 0 13 0 13 0 13 0 13 0 13 0" fill="none" stroke="#2f6fc2" stroke-width="2.6" stroke-linecap="round"/></g></svg>
     <div>
       <div class="nav-text-name">Vismay Loliyaniya</div>
       <div class="nav-text-role">GMICE · Educator · Researcher<span class="role-extra"> · Career Advisor</span></div>
@@ -676,6 +1025,23 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
     <li><a href="#about">About</a></li>
     <li><a href="#services">Guidance</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li class="has-drop"><a href="#tools" aria-haspopup="true">Tools <span class="caret" aria-hidden="true">▾</span></a>
+      <ul class="drop">
+        <li class="drop-h">Materials</li>
+        <li><a href="Tensile_Testing_Lab.html" target="_blank" rel="noopener">Tensile Strength Testing Laboratory</a></li>
+        <li><a href="Tensile_Fracture_Hub.html" target="_blank" rel="noopener">Tensile Strength &amp; Fracture Behaviour Hub</a></li>
+        <li><a href="Virtual_Fatigue_Lab.html" target="_blank" rel="noopener">Virtual Fatigue Test Laboratory</a></li>
+        <li><a href="AtomicBonding_.html" target="_blank" rel="noopener">Atomic Bonding &amp; Crystal Structures</a></li>
+        <li class="drop-h">Construction &amp; management</li>
+        <li><a href="stakeholder_management.html" target="_blank" rel="noopener">Stakeholder Management &amp; Safety Soccer Challenge</a></li>
+        <li><a href="Construction_Interactive_.html" target="_blank" rel="noopener">Building Construction Process — Interactive Hub</a></li>
+        <li class="drop-h">Sustainability</li>
+        <li><a href="carbon-emissions-platform_.html" target="_blank" rel="noopener">Carbon Emissions — Interactive Field Manual for Engineers</a></li>
+        <li class="drop-h">Mathematics</li>
+        <li><a href="Tesseract_Explainer.html" target="_blank" rel="noopener">The Tesseract — 4D Geometry Explainer</a></li>
+        <li class="drop-all"><a href="#tools">See all tools →</a></li>
+      </ul>
+    </li>
     <li><a href="#research">Research</a></li>
     <li><a href="/fwe-nexus/">WEF Nexus</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -689,27 +1055,32 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
   <a href="#about" class="mobile-link">About</a>
   <a href="#services" class="mobile-link">Guidance</a>
   <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#tools" class="mobile-link">Tools</a>
   <a href="#research" class="mobile-link">Research</a>
   <a href="/fwe-nexus/" class="mobile-link">WEF Nexus</a>
   <a href="#skills" class="mobile-link">Skills</a>
   <a href="#contact" class="mobile-link">Get In Touch</a>
 </div>
 
+<div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
+
 <!-- HERO -->
-<section id="hero">
-  <div class="hero-left">
+<section id="hero" class="h2">
+  <div class="h2-left">
+    <div class="section-eyebrow">Civil Engineer · Lecturer · Researcher</div>
     <h1 class="hero-h1">Vismay<br><em>Loliyaniya</em></h1>
-    <div class="hero-tagline">Educator · Researcher · Career Advisor</div>
+    <p class="h2-line" aria-label="I build structures, engineers and evidence.">
+      <span aria-hidden="true">I build <span class="rot" id="rot"><span class="rot-w is-on">structures.</span><span class="rot-w">engineers.</span><span class="rot-w">evidence.</span></span></span>
+    </p>
+    <p class="hero-desc">
+      A civil engineer turned <strong>lecturer and research lead</strong> in London. I have delivered <strong>£45M+ of construction projects</strong>, I teach the next generation of engineers, and I research how Europe governs water, energy and food. I also guide students and professionals through careers, accreditation and study in the built environment.
+    </p>
     <div class="hero-badges">
       <span class="badge badge-dark">GMICE</span>
       <span class="badge badge-teal">GradIStructE</span>
       <span class="badge badge-outline">MSc Civil Engineering — Distinction</span>
-      <span class="badge badge-outline">10+ Years Experience</span>
       <span class="badge badge-outline">London, UK</span>
     </div>
-    <p class="hero-desc">
-      A <strong>Geotechnical Engineer, Lecturer, and Research Lead</strong> dedicated to shaping the next generation of built environment professionals. With a decade of industry and academic experience, I guide students and professionals through career pathways, professional accreditation, and academic progression in civil engineering.
-    </p>
     <div class="hero-actions">
       <a href="#services" class="btn-primary">Explore My Guidance</a>
       <a href="#contact" class="btn-ghost">Book a Session</a>
@@ -720,41 +1091,36 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
       <span class="hf-arrow" aria-hidden="true">→</span>
     </a>
   </div>
-  <div class="hero-right">
-      <img src="./images/profile-image.jpeg" alt="Vismay Loliyaniya" class="photo-placeholder">
-    <div class="rp-name">Vismay Loliyaniya</div>
-    <div class="rp-title">Civil Engineer · Lecturer · Researcher</div>
-    <div class="stats-grid">
-      <div class="stat-cell">
-        <div class="stat-num">10+</div>
-        <div class="stat-lbl">Years Exp.</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num">MSc</div>
-        <div class="stat-lbl">Distinction UWL</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num">£45M+</div>
-        <div class="stat-lbl">Projects Led</div>
-      </div>
-      <a class="stat-cell stat-link" href="/fwe-nexus/" aria-label="WEF Nexus research website">
-        <div class="stat-num">WEF</div>
-        <div class="stat-lbl">Nexus Research →</div>
-      </a>
-    </div>
-    <a href="mailto:vismaymloliyaniya@gmail.com" class="rp-email">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
+  <div class="h2-right">
+    <div class="orbit">
+      <svg class="orbit-ring" viewBox="0 0 320 320" aria-hidden="true">
+        <g class="orbit-spin">
+          <path class="arc" pathLength="1" style="--c:#b55e0e;--i:0" d="M160.0 14.0 A146 146 0 0 1 295.4 214.7"/>
+          <path class="arc" pathLength="1" style="--c:#0d5c4f;--i:1" d="M286.4 233.0 A146 146 0 0 1 45.0 249.9"/>
+          <path class="arc" pathLength="1" style="--c:#2a62a8;--i:2" d="M33.6 233.0 A146 146 0 0 1 139.7 15.4"/>
+        </g>
       </svg>
-      <span>vismaymloliyaniya@gmail.com</span>
-    </a>
-    <div class="rp-divider"></div>
-    <div class="rp-location">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
-      </svg>
-      London, United Kingdom
+      <img src="./images/profile-image.jpeg" alt="Vismay Loliyaniya" class="orbit-photo" width="1126" height="1476">
     </div>
+    <ul class="orbit-key">
+      <li><i style="background:#b55e0e"></i><a href="#projects">Industry</a></li>
+      <li><i style="background:#0d5c4f"></i><a href="#tools">Teaching</a></li>
+      <li><i style="background:#2a62a8"></i><a href="/fwe-nexus/">Research</a></li>
+    </ul>
+    <div class="h2-meta">Lecturer in Engineering · Research Lead<br>London, United Kingdom</div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<section class="band" aria-label="In numbers">
+  <div class="band-grid" id="band">
+    <div class="band-stat"><span class="band-n" data-to="10" data-suf="+">10+</span><span class="band-l">years in engineering</span><span class="band-s">Industry and academia</span></div>
+    <div class="band-stat"><span class="band-n" data-to="45" data-pre="£" data-suf="M+">£45M+</span><span class="band-l">of projects led</span><span class="band-s">UK and India</span></div>
+    <a class="band-stat" href="#tools"><span class="band-n" data-to="8">8</span><span class="band-l">interactive student tools</span><span class="band-s">Try them →</span></a>
+    <a class="band-stat" href="/fwe-nexus/"><span class="band-n" data-to="22">22</span><span class="band-l">organisations mapped</span><span class="band-s">WEF Nexus Europe →</span></a>
   </div>
 </section>
 
@@ -766,7 +1132,6 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
     <div class="about-grid">
       <div class="about-left reveal">
         <p class="about-lead">I am a <strong>civil engineer, lecturer and researcher</strong> with ten years across infrastructure delivery, higher education and digital learning, in India and the UK. Pick a side of my work:</p>
-
         <div class="hats" role="tablist" aria-label="Sides of my work">
           <button type="button" role="tab" id="hat-eng" aria-controls="hp-eng" aria-selected="true">Engineer</button>
           <button type="button" role="tab" id="hat-edu" aria-controls="hp-edu" aria-selected="false" tabindex="-1">Educator</button>
@@ -813,157 +1178,193 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           </div>
           <a class="hat-link" href="#services">How I can help <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="creds">
-          <div class="creds-lbl">Qualifications &amp; memberships</div>
-          <div class="creds-row">
-            <span class="cred cred--edu">MSc Civil Engineering · Distinction · UWL</span>
-            <span class="cred cred--edu">BE Civil Engineering · Merit · GTU</span>
-            <span class="cred">GMICE</span>
-            <span class="cred">GradIStructE</span>
-            <span class="cred">CIOB Educator Pathway</span>
-            <span class="cred">CSCS</span>
-            <span class="cred cred--wip">FHEA · in progress</span>
-          </div>
-          <a class="creds-more" href="#skills">All memberships <span aria-hidden="true">→</span></a>
-        </div>
-
-        <div class="skills-pick">
-          <div class="creds-lbl" id="skills-pick-lbl">Tap a skill to see where I used it</div>
-          <div class="expertise-cells" role="group" aria-labelledby="skills-pick-lbl">
-            <button type="button" class="ex-cell" data-skill="civil" aria-pressed="false">Civil &amp; Geotechnical Engineering</button>
-            <button type="button" class="ex-cell" data-skill="site" aria-pressed="false">Construction &amp; Site Management</button>
-            <button type="button" class="ex-cell" data-skill="teach" aria-pressed="false">Higher Education Teaching</button>
-            <button type="button" class="ex-cell" data-skill="curr" aria-pressed="false">Curriculum &amp; Programme Leadership</button>
-            <button type="button" class="ex-cell" data-skill="research" aria-pressed="false">WEF Nexus &amp; Digital Twin Research</button>
-            <button type="button" class="ex-cell" data-skill="scorm" aria-pressed="false">SCORM &amp; Moodle Digital Learning</button>
-          </div>
+        <div class="creds-lbl" style="margin-top:28px">What I work on</div>
+        <div class="expertise-cells">
+          <div class="ex-cell">Civil &amp; Geotechnical Engineering</div>
+          <div class="ex-cell">Construction &amp; Site Management</div>
+          <div class="ex-cell">Higher Education Teaching</div>
+          <div class="ex-cell">Curriculum &amp; Programme Leadership</div>
+          <div class="ex-cell">WEF Nexus &amp; Digital Twin Research</div>
+          <div class="ex-cell">SCORM &amp; Moodle Digital Learning</div>
         </div>
       </div>
-
-      <div class="about-right reveal rd1">
-        <div class="career-glance" aria-hidden="true">
-          <div class="cg-head">Career at a glance <span>approximate dates</span></div>
-          <div class="cg-lanes" id="cgLanes"></div>
-          <div class="cg-axis"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
+      <div class="about-side about-side--dark reveal rd1">
+        <div class="cq-head">Qualifications &amp; memberships</div>
+        <p class="fc-note">Tap a card to turn it over.</p>
+        <div class="fc-grid">
+          <button type="button" class="fc fc--deg" aria-pressed="false" style="--i:0">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Degree</span><span class="fc-ab">MSc</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>MSc Civil Engineering</strong><em>Distinction</em><span>University of West London</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--deg" aria-pressed="false" style="--i:1">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Degree</span><span class="fc-ab">BE</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>BE Civil Engineering</strong><em>Merit</em><span>Gujarat Technological University</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--mem" aria-pressed="false" style="--i:2">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Member</span><span class="fc-ab">GMICE</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Graduate Member</strong><em>GMICE</em><span>Institution of Civil Engineers</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--mem fc--sm" aria-pressed="false" style="--i:3">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Member</span><span class="fc-ab">Grad<br>IStructE</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Graduate Member</strong><em>GradIStructE</em><span>Institution of Structural Engineers</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--mem" aria-pressed="false" style="--i:4">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Member</span><span class="fc-ab">CIOB</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Educator Pathway</strong><span>Chartered Institute of Building</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--mem" aria-pressed="false" style="--i:5">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">Card</span><span class="fc-ab">CSCS</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>White Card</strong><span>Academically Qualified Person</span></span>
+            </span>
+          </button>
+          <button type="button" class="fc fc--wip" aria-pressed="false" style="--i:6">
+            <span class="fc-in">
+              <span class="fc-f"><span class="fc-k">In progress</span><span class="fc-ab">FHEA</span><span class="fc-hint" aria-hidden="true">↻</span></span>
+              <span class="fc-b"><strong>Working towards Fellowship</strong><em>FHEA</em><span>Higher Education Teaching &amp; Learning</span></span>
+            </span>
+          </button>
         </div>
+        <a class="creds-more" href="#skills">Skills and all memberships <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
 
-        <div class="tl-filters" role="group" aria-label="Show in timeline">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="industry" aria-pressed="false"><i class="t-industry"></i>Industry</button>
-          <button type="button" data-f="teaching" aria-pressed="false"><i class="t-teaching"></i>Teaching</button>
-          <button type="button" data-f="research" aria-pressed="false"><i class="t-research"></i>Research</button>
-          <button type="button" data-f="study" aria-pressed="false"><i class="t-study"></i>Study</button>
+    <div class="j-head reveal">
+      <div class="section-eyebrow">The journey</div>
+      <h3 class="j-h3">A career built <em>floor by floor</em></h3>
+      <p>Scroll to build it. Every role adds a storey, on a foundation laid in Gujarat.</p>
+    </div>
+    <div class="journey" id="journey">
+      <div class="j-fig" id="jFig">
+        <div class="j-hud" aria-hidden="true">
+          <div class="j-count"><span id="jN">0</span> / 8 floors</div>
+          <div class="j-year" id="jYear">Foundation</div>
+          <div class="j-role" id="jRole">BE Civil Engineering · Merit · GTU</div>
         </div>
-        <p class="tl-note" id="tlNote" aria-live="polite">Click a role for details.</p>
-
-        <div class="timeline" id="timeline">
-          <span class="tl-fill" aria-hidden="true"></span>
-          <div class="tl-item is-now" data-type="teaching" data-skills="teach curr scorm" data-start="2025.7" data-end="now" data-lane="Lecturer, UEL">
-            <div class="tl-yr">2025–NOW</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Lecturer in Engineering &amp; NCUK Foundation Lecturer</span>
-                <span class="tl-org">University of East London via Malvern International PLC · London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Engineering &amp; construction module delivery; Module Lead for assessments; SCORM &amp; Moodle digital content development</div>
-                <div class="tl-tags"><span>Teaching</span><span>Curriculum</span><span>SCORM &amp; Moodle</span></div>
-              </div>
-            </div>
+        <svg class="j-svg" viewBox="0 0 300 500" role="img" aria-label="A building that gains one floor for each role in my career, from civil engineer in 2016 to lecturer and research lead today">
+          <ellipse cx="150" cy="462" rx="150" ry="30" fill="rgba(0,0,0,.25)"/>
+          <g class="j-base"><polygon class="f-l" points="35,396 150,462 150,478 35,412"/><polygon class="f-r" points="265,396 150,462 150,478 265,412"/><polygon class="f-t" points="150,330 265,396 150,462 35,396"/></g>
+          <g id="jFloors">
+          <g class="fl" data-i="0" style="--c:#c9731f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,355 150,410 150,444 55,389"/><polygon class="f-r" points="245,355 150,410 150,444 245,389"/><polygon class="f-t" points="150,300 245,355 150,410 55,355"/><g class="f-w"><line x1="84" y1="378" x2="84" y2="392"/><line x1="103" y1="389" x2="103" y2="403"/><line x1="122" y1="400" x2="122" y2="414"/><line x1="179" y1="405" x2="179" y2="419"/><line x1="198" y1="394" x2="198" y2="408"/><line x1="217" y1="383" x2="217" y2="397"/></g></g>
+            <text class="fl-lab" x="262" y="384.0"><tspan class="fl-yr">2016–21</tspan><tspan dx="8">Civil Engineer</tspan></text>
+          </g>
+          <g class="fl" data-i="1" style="--c:#c9731f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,317 150,372 150,406 55,351"/><polygon class="f-r" points="245,317 150,372 150,406 245,351"/><polygon class="f-t" points="150,262 245,317 150,372 55,317"/><g class="f-w"><line x1="84" y1="340" x2="84" y2="354"/><line x1="103" y1="351" x2="103" y2="365"/><line x1="122" y1="362" x2="122" y2="376"/><line x1="179" y1="367" x2="179" y2="381"/><line x1="198" y1="356" x2="198" y2="370"/><line x1="217" y1="345" x2="217" y2="359"/></g></g>
+            <text class="fl-lab" x="262" y="346.0"><tspan class="fl-yr">2021–22</tspan><tspan dx="8">Project Manager</tspan></text>
+          </g>
+          <g class="fl" data-i="2" style="--c:#c9731f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,279 150,334 150,368 55,313"/><polygon class="f-r" points="245,279 150,334 150,368 245,313"/><polygon class="f-t" points="150,224 245,279 150,334 55,279"/><g class="f-w"><line x1="84" y1="302" x2="84" y2="316"/><line x1="103" y1="313" x2="103" y2="327"/><line x1="122" y1="324" x2="122" y2="338"/><line x1="179" y1="329" x2="179" y2="343"/><line x1="198" y1="318" x2="198" y2="332"/><line x1="217" y1="307" x2="217" y2="321"/></g></g>
+            <text class="fl-lab" x="262" y="308.0"><tspan class="fl-yr">2022–23</tspan><tspan dx="8">Geotechnical Engineer</tspan></text>
+          </g>
+          <g class="fl" data-i="3" style="--c:#64748f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,241 150,296 150,330 55,275"/><polygon class="f-r" points="245,241 150,296 150,330 245,275"/><polygon class="f-t" points="150,186 245,241 150,296 55,241"/><g class="f-w"><line x1="84" y1="264" x2="84" y2="278"/><line x1="103" y1="275" x2="103" y2="289"/><line x1="122" y1="286" x2="122" y2="300"/><line x1="179" y1="291" x2="179" y2="305"/><line x1="198" y1="280" x2="198" y2="294"/><line x1="217" y1="269" x2="217" y2="283"/></g></g>
+            <text class="fl-lab" x="262" y="270.0"><tspan class="fl-yr">2023–24</tspan><tspan dx="8">MSc, Distinction</tspan></text>
+          </g>
+          <g class="fl" data-i="4" style="--c:#3f7fd0" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,203 150,258 150,292 55,237"/><polygon class="f-r" points="245,203 150,258 150,292 245,237"/><polygon class="f-t" points="150,148 245,203 150,258 55,203"/><g class="f-w"><line x1="84" y1="226" x2="84" y2="240"/><line x1="103" y1="237" x2="103" y2="251"/><line x1="122" y1="248" x2="122" y2="262"/><line x1="179" y1="253" x2="179" y2="267"/><line x1="198" y1="242" x2="198" y2="256"/><line x1="217" y1="231" x2="217" y2="245"/></g></g>
+            <text class="fl-lab" x="262" y="232.0"><tspan class="fl-yr">2024–now</tspan><tspan dx="8">Research Lead</tspan></text>
+          </g>
+          <g class="fl" data-i="5" style="--c:#c9731f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,165 150,220 150,254 55,199"/><polygon class="f-r" points="245,165 150,220 150,254 245,199"/><polygon class="f-t" points="150,110 245,165 150,220 55,165"/><g class="f-w"><line x1="84" y1="188" x2="84" y2="202"/><line x1="103" y1="199" x2="103" y2="213"/><line x1="122" y1="210" x2="122" y2="224"/><line x1="179" y1="215" x2="179" y2="229"/><line x1="198" y1="204" x2="198" y2="218"/><line x1="217" y1="193" x2="217" y2="207"/></g></g>
+            <text class="fl-lab" x="262" y="194.0"><tspan class="fl-yr">2024–25</tspan><tspan dx="8">Site Manager</tspan></text>
+          </g>
+          <g class="fl" data-i="6" style="--c:#1f9a85" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,127 150,182 150,216 55,161"/><polygon class="f-r" points="245,127 150,182 150,216 245,161"/><polygon class="f-t" points="150,72 245,127 150,182 55,127"/><g class="f-w"><line x1="84" y1="150" x2="84" y2="164"/><line x1="103" y1="161" x2="103" y2="175"/><line x1="122" y1="172" x2="122" y2="186"/><line x1="179" y1="177" x2="179" y2="191"/><line x1="198" y1="166" x2="198" y2="180"/><line x1="217" y1="155" x2="217" y2="169"/></g></g>
+            <text class="fl-lab" x="262" y="156.0"><tspan class="fl-yr">2025</tspan><tspan dx="8">Programme Manager</tspan></text>
+          </g>
+          <g class="fl" data-i="7" style="--c:#1f9a85" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,89 150,144 150,178 55,123"/><polygon class="f-r" points="245,89 150,144 150,178 245,123"/><polygon class="f-t" points="150,34 245,89 150,144 55,89"/><g class="f-w"><line x1="84" y1="112" x2="84" y2="126"/><line x1="103" y1="123" x2="103" y2="137"/><line x1="122" y1="134" x2="122" y2="148"/><line x1="179" y1="139" x2="179" y2="153"/><line x1="198" y1="128" x2="198" y2="142"/><line x1="217" y1="117" x2="217" y2="131"/></g></g>
+            <text class="fl-lab" x="262" y="118.0"><tspan class="fl-yr">2025–now</tspan><tspan dx="8">Lecturer in Engineering</tspan></text>
+          </g>
+          </g>
+          <g class="j-beacon"><line x1="150" y1="34" x2="150" y2="6"/><circle cx="150" cy="6" r="4"/></g>
+        </svg>
+        <div class="j-key" aria-hidden="true"><span style="--c:#c9731f">Industry</span><span style="--c:#64748f">Study</span><span style="--c:#3f7fd0">Research</span><span style="--c:#1f9a85">Teaching</span></div>
+      </div>
+      <div class="j-steps">
+        <article class="j-step" data-i="0" data-year="2016–2021" data-role="Civil Engineer" style="--c:#c9731f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Industry · 2016–2021</div>
+            <h4>Civil Engineer (Junior → Assistant)</h4>
+            <div class="j-org">PSY Group of Construction &amp; Vahanvati Corporation · Gujarat, India</div>
+            <p>Where it started: supervising commercial and residential builds across Gujarat, and learning how a drawing becomes a building.</p>
+            <ul><li>£10M+ of projects</li><li>Commercial &amp; residential</li></ul>
           </div>
-          <div class="tl-item is-now" data-type="research" data-skills="research" data-start="2024" data-end="now" data-lane="Research Lead, UWL">
-            <div class="tl-yr">2024–NOW</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Research Lead — WEF Nexus &amp; Digital Twin</span>
-                <span class="tl-org">University of West London · London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Digital twin project for constructed wetland monitoring using IoT &amp; AI; EU policy evaluation &amp; stakeholder mapping. <a href="/fwe-nexus/">See the research website →</a></div>
-                <div class="tl-tags"><span>WEF Nexus</span><span>Digital twin</span><span>IoT &amp; AI</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="1" data-year="2021–2022" data-role="Project Manager" style="--c:#c9731f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Industry · 2021–2022</div>
+            <h4>Project Manager / Senior Civil Engineer</h4>
+            <div class="j-org">Teracon Projects · Ahmedabad, India</div>
+            <p>Stepped up to run multi-storey projects: budgets, programmes and people.</p>
+            <ul><li>£30M+ of projects</li><li>5% under budget</li><li>−20% delays</li></ul>
           </div>
-          <div class="tl-item" data-type="teaching" data-skills="teach curr" data-start="2025.25" data-end="2025.7" data-lane="Programme Manager, Caspian">
-            <div class="tl-yr">APR–SEP 2025</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Programme Manager / Lecturer in Construction</span>
-                <span class="tl-org">Caspian School of Academics · London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Curriculum design &amp; QA for BTEC &amp; HNC programmes; promoted to Programme Manager</div>
-                <div class="tl-tags"><span>Curriculum</span><span>Quality assurance</span><span>Teaching</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="2" data-year="2022–2023" data-role="Geotechnical Engineer" style="--c:#c9731f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Industry · 2022–2023</div>
+            <h4>Geotechnical Engineer</h4>
+            <div class="j-org">FAMS Design Solutions · Mumbai, India</div>
+            <p>Went below ground, leading geotechnical investigations for major infrastructure projects.</p>
+            <ul><li>5+ major projects</li><li>+20% efficiency</li></ul>
           </div>
-          <div class="tl-item" data-type="industry" data-skills="site" data-start="2024.92" data-end="2025.3" data-lane="Site Manager, Prime Phenix">
-            <div class="tl-yr">DEC 2024–APR 2025</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Site Manager / Technical Head</span>
-                <span class="tl-org">Prime Phenix · London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Managed £15M+ residential project; 15% delay reduction; 100% CDM &amp; HSE compliance</div>
-                <div class="tl-tags"><span>£15M+</span><span>−15% delays</span><span>100% CDM &amp; HSE</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="3" data-year="2023–2024" data-role="MSc, Distinction" style="--c:#64748f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Study · 2023–2024</div>
+            <h4>MSc Civil Engineering — Distinction</h4>
+            <div class="j-org">University of West London · London</div>
+            <p>Moved to London to study geotechnical engineering, resilient infrastructure and digital innovation.</p>
+            <ul><li>Distinction</li><li>Geotechnics</li><li>Digital innovation</li></ul>
           </div>
-          <div class="tl-item" data-type="study" data-skills="civil research" data-start="2023" data-end="2024" data-lane="MSc, UWL">
-            <div class="tl-yr">2023–2024</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">MSc Civil Engineering — Distinction</span>
-                <span class="tl-org">University of West London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Geotechnical engineering, resilient infrastructure &amp; digital innovation</div>
-                <div class="tl-tags"><span>Distinction</span><span>Geotechnics</span><span>Digital innovation</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="4" data-year="2024–now" data-role="Research Lead" style="--c:#3f7fd0">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Research · 2024–now</div>
+            <h4>Research Lead — WEF Nexus &amp; Digital Twin</h4>
+            <div class="j-org">University of West London · London</div>
+            <p>Stayed on to lead research: a digital twin for constructed wetland monitoring using IoT and AI, plus EU policy evaluation and stakeholder mapping. <a href="/fwe-nexus/">See the research website →</a></p>
+            <ul><li>WEF Nexus</li><li>Digital twin</li><li>IoT &amp; AI</li></ul>
           </div>
-          <div class="tl-item" data-type="industry" data-skills="civil" data-start="2022" data-end="2023" data-lane="Geotechnical Engineer, FAMS">
-            <div class="tl-yr">2022–2023</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Geotechnical Engineer</span>
-                <span class="tl-org">FAMS Design Solutions · Mumbai, India</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Led geotechnical investigations for 5+ major infrastructure projects; 20% efficiency gain</div>
-                <div class="tl-tags"><span>5+ projects</span><span>+20% efficiency</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="5" data-year="Dec 2024–Apr 2025" data-role="Site Manager" style="--c:#c9731f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Industry · Dec 2024–Apr 2025</div>
+            <h4>Site Manager / Technical Head</h4>
+            <div class="j-org">Prime Phenix · London</div>
+            <p>Back on site, this time in the UK, managing a residential project under CDM regulations.</p>
+            <ul><li>£15M+ project</li><li>−15% delays</li><li>100% CDM &amp; HSE</li></ul>
           </div>
-          <div class="tl-item" data-type="industry" data-skills="civil site" data-start="2021" data-end="2022" data-lane="Project Manager, Teracon">
-            <div class="tl-yr">2021–2022</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Project Manager / Senior Civil Engineer</span>
-                <span class="tl-org">Teracon Projects · Ahmedabad, India</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Managed £30M+ multi-storey projects; 5% under budget; 20% delay reduction</div>
-                <div class="tl-tags"><span>£30M+</span><span>5% under budget</span><span>−20% delays</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="6" data-year="Apr–Sep 2025" data-role="Programme Manager" style="--c:#1f9a85">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Teaching · Apr–Sep 2025</div>
+            <h4>Programme Manager / Lecturer in Construction</h4>
+            <div class="j-org">Caspian School of Academics · London</div>
+            <p>Into the classroom: curriculum design and quality assurance for BTEC and HNC programmes, and a promotion to Programme Manager.</p>
+            <ul><li>BTEC &amp; HNC</li><li>Curriculum</li><li>Quality assurance</li></ul>
           </div>
-          <div class="tl-item" data-type="industry" data-skills="civil site" data-start="2016" data-end="2021" data-lane="Civil Engineer, PSY &amp; Vahanvati">
-            <div class="tl-yr">2016–2021</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Civil Engineer (Junior → Assistant)</span>
-                <span class="tl-org">PSY Group of Construction &amp; Vahanvati Corporation · India</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Supervised £10M+ commercial &amp; residential projects across Gujarat</div>
-                <div class="tl-tags"><span>£10M+</span><span>Commercial &amp; residential</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="7" data-year="2025–now" data-role="Lecturer in Engineering" style="--c:#1f9a85">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Teaching · 2025–now</div>
+            <h4>Lecturer in Engineering &amp; NCUK Foundation Lecturer</h4>
+            <div class="j-org">University of East London via Malvern International PLC · London</div>
+            <p>Today: delivering engineering and construction modules, leading assessments, and building interactive SCORM and Moodle learning content.</p>
+            <ul><li>Module Lead</li><li>SCORM &amp; Moodle</li><li>8 student tools</li></ul>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </div>
@@ -977,44 +1378,66 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
         <div class="section-eyebrow reveal">Career Guidance</div>
         <h2 class="section-h2 reveal">How I Can<br><em>Help You</em></h2>
       </div>
-      <p class="svc-intro-p reveal rd1">Whether you are a student at the start of your engineering journey or a professional looking to advance, I offer structured, experience-backed guidance tailored to the built environment and UK higher education sector.</p>
+      <p class="svc-intro-p reveal rd1">Whether you are a student at the start of your engineering journey or a professional looking to advance, I offer structured, experience-backed guidance tailored to the built environment and UK higher education sector. <strong>Pick the line that sounds like you.</strong></p>
     </div>
-    <div class="svc-grid">
-      <div class="svc-card reveal">
-        <div class="svc-num">01</div>
-        <div class="svc-title">Academic Pathway Planning</div>
-        <p class="svc-desc">Guidance on selecting the right undergraduate or postgraduate programme in Civil Engineering, Construction, or Built Environment fields aligned with UK academic standards and UCAS processes.</p>
-        <span class="svc-tag">Students</span>
+    <div class="guide reveal">
+      <div class="g-tabs" role="tablist" aria-label="Who are you?" aria-orientation="vertical">
+        <button type="button" role="tab" id="gt-student" aria-controls="gp-student" aria-selected="true"><span class="g-num">01</span><span class="g-who">I am a student</span><span class="g-tag">Students</span></button>
+        <button type="button" role="tab" id="gt-graduate" aria-controls="gp-graduate" aria-selected="false" tabindex="-1"><span class="g-num">02</span><span class="g-who">I have just graduated</span><span class="g-tag">Graduates</span></button>
+        <button type="button" role="tab" id="gt-researcher" aria-controls="gp-researcher" aria-selected="false" tabindex="-1"><span class="g-num">03</span><span class="g-who">I am doing research</span><span class="g-tag">Researchers</span></button>
+        <button type="button" role="tab" id="gt-professional" aria-controls="gp-professional" aria-selected="false" tabindex="-1"><span class="g-num">04</span><span class="g-who">I want to get accredited</span><span class="g-tag">Professionals</span></button>
+        <button type="button" role="tab" id="gt-international" aria-controls="gp-international" aria-selected="false" tabindex="-1"><span class="g-num">05</span><span class="g-who">I am coming from abroad</span><span class="g-tag">International</span></button>
+        <button type="button" role="tab" id="gt-change" aria-controls="gp-change" aria-selected="false" tabindex="-1"><span class="g-num">06</span><span class="g-who">I am changing career</span><span class="g-tag">Career Change</span></button>
       </div>
-      <div class="svc-card reveal rd1">
-        <div class="svc-num">02</div>
-        <div class="svc-title">Built Environment Careers</div>
-        <p class="svc-desc">Expert advice on career opportunities in civil engineering, geotechnical, site management, and construction — from entry-level roles to chartered engineer status with ICE or CIOB.</p>
-        <span class="svc-tag">Graduates</span>
-      </div>
-      <div class="svc-card reveal rd2">
-        <div class="svc-num">03</div>
-        <div class="svc-title">Research &amp; Innovation Guidance</div>
-        <p class="svc-desc">Mentoring on sustainability research, Digital Twin technologies, and WEF Nexus topics. Support for dissertations, research proposals, and academic publishing in peer-reviewed journals.</p>
-        <span class="svc-tag">Researchers</span>
-      </div>
-      <div class="svc-card reveal">
-        <div class="svc-num">04</div>
-        <div class="svc-title">Professional Accreditation</div>
-        <p class="svc-desc">Guidance on achieving ICE membership (GMICE → MICE → FICE), CIOB accreditation, and NVQ/NOCN qualifications. I have navigated this path myself and can guide you step by step.</p>
-        <span class="svc-tag">Professionals</span>
-      </div>
-      <div class="svc-card reveal rd1">
-        <div class="svc-num">05</div>
-        <div class="svc-title">Study &amp; Work in the UK</div>
-        <p class="svc-desc">Support for international students navigating UK higher education, student visas, Graduate Route visa requirements, and transitioning into the UK construction and engineering job market.</p>
-        <span class="svc-tag">International</span>
-      </div>
-      <div class="svc-card reveal rd2">
-        <div class="svc-num">06</div>
-        <div class="svc-title">Career Transition Coaching</div>
-        <p class="svc-desc">Structured coaching for professionals moving into engineering education, academia, or sustainability roles. Includes CV review, interview preparation, and personal brand development.</p>
-        <span class="svc-tag">Career Change</span>
+      <div class="g-panels">
+        <div class="g-panel" role="tabpanel" id="gp-student" aria-labelledby="gt-student">
+          <span class="g-big" aria-hidden="true">01</span>
+          <div class="g-kicker">Students</div>
+          <h3 class="g-title">Academic Pathway Planning</h3>
+          <p class="g-desc">Guidance on selecting the right undergraduate or postgraduate programme in Civil Engineering, Construction, or Built Environment fields aligned with UK academic standards and UCAS processes.</p>
+          <ul class="g-pts"><li>Choosing a course</li><li>UCAS</li><li>Postgraduate options</li></ul>
+          <a class="g-cta" href="#contact" data-topic="Academic pathway planning">Ask me about this <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="g-panel" role="tabpanel" id="gp-graduate" aria-labelledby="gt-graduate" hidden>
+          <span class="g-big" aria-hidden="true">02</span>
+          <div class="g-kicker">Graduates</div>
+          <h3 class="g-title">Built Environment Careers</h3>
+          <p class="g-desc">Expert advice on career opportunities in civil engineering, geotechnical, site management, and construction — from entry-level roles to chartered engineer status with ICE or CIOB.</p>
+          <ul class="g-pts"><li>First job</li><li>Site vs design</li><li>Route to chartership</li></ul>
+          <a class="g-cta" href="#contact" data-topic="Career in civil engineering / built environment">Ask me about this <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="g-panel" role="tabpanel" id="gp-researcher" aria-labelledby="gt-researcher" hidden>
+          <span class="g-big" aria-hidden="true">03</span>
+          <div class="g-kicker">Researchers</div>
+          <h3 class="g-title">Research &amp; Innovation Guidance</h3>
+          <p class="g-desc">Mentoring on sustainability research, Digital Twin technologies, and WEF Nexus topics. Support for dissertations, research proposals, and academic publishing in peer-reviewed journals.</p>
+          <ul class="g-pts"><li>Dissertations</li><li>Proposals</li><li>Publishing</li></ul>
+          <a class="g-cta" href="#contact" data-topic="MSc / PhD research guidance">Ask me about this <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="g-panel" role="tabpanel" id="gp-professional" aria-labelledby="gt-professional" hidden>
+          <span class="g-big" aria-hidden="true">04</span>
+          <div class="g-kicker">Professionals</div>
+          <h3 class="g-title">Professional Accreditation</h3>
+          <p class="g-desc">Guidance on achieving ICE membership (GMICE → MICE → FICE), CIOB accreditation, and NVQ/NOCN qualifications. I have navigated this path myself and can guide you step by step.</p>
+          <ul class="g-pts"><li>ICE membership</li><li>CIOB</li><li>NVQ / NOCN</li></ul>
+          <a class="g-cta" href="#contact" data-topic="Professional accreditation (ICE / CIOB)">Ask me about this <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="g-panel" role="tabpanel" id="gp-international" aria-labelledby="gt-international" hidden>
+          <span class="g-big" aria-hidden="true">05</span>
+          <div class="g-kicker">International</div>
+          <h3 class="g-title">Study &amp; Work in the UK</h3>
+          <p class="g-desc">Support for international students navigating UK higher education, student visas, Graduate Route visa requirements, and transitioning into the UK construction and engineering job market.</p>
+          <ul class="g-pts"><li>UK universities</li><li>Graduate Route</li><li>UK job market</li></ul>
+          <a class="g-cta" href="#contact" data-topic="Study &amp; work in the UK (international)">Ask me about this <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="g-panel" role="tabpanel" id="gp-change" aria-labelledby="gt-change" hidden>
+          <span class="g-big" aria-hidden="true">06</span>
+          <div class="g-kicker">Career Change</div>
+          <h3 class="g-title">Career Transition Coaching</h3>
+          <p class="g-desc">Structured coaching for professionals moving into engineering education, academia, or sustainability roles. Includes CV review, interview preparation, and personal brand development.</p>
+          <ul class="g-pts"><li>CV review</li><li>Interview prep</li><li>Personal brand</li></ul>
+          <a class="g-cta" href="#contact" data-topic="Career transition coaching">Ask me about this <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </div>
@@ -1119,18 +1542,46 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- INTERACTIVE TOOLS SUBSECTION -->
-    <div class="tools-header reveal">
-      <div class="tools-header-left">
-        <div class="section-eyebrow" style="margin-bottom:10px;">Interactive Student Tools</div>
-        <p class="tools-intro-p">Bespoke web-based learning tools built for engineering students — covering materials science, construction processes, sustainability, and project management. Each tool is fully interactive and accessible from any device.</p>
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-wrap">
+    <div class="svc-intro-grid">
+      <div>
+        <div class="section-eyebrow reveal">Learning by doing</div>
+        <h2 class="section-h2 reveal">Interactive<br><em>Student Tools</em></h2>
       </div>
-      <div class="tools-count-badge">8 Tools</div>
+      <p class="svc-intro-p reveal rd1">Bespoke web-based learning tools built for engineering students — covering materials science, construction processes, sustainability, and project management. Each tool is fully interactive and opens on any device. Choose one from the menu below.</p>
+    </div>
+    <div class="tool-pick reveal">
+      <label for="toolSelect">Choose a tool</label>
+      <div class="tool-select">
+        <select id="toolSelect">
+          <optgroup label="Materials">
+            <option value="Tensile_Testing_Lab.html">Tensile Strength Testing Laboratory</option>
+            <option value="Tensile_Fracture_Hub.html">Tensile Strength &amp; Fracture Behaviour Hub</option>
+            <option value="Virtual_Fatigue_Lab.html">Virtual Fatigue Test Laboratory</option>
+            <option value="AtomicBonding_.html">Atomic Bonding &amp; Crystal Structures</option>
+          </optgroup>
+          <optgroup label="Construction &amp; management">
+            <option value="stakeholder_management.html">Stakeholder Management &amp; Safety Soccer Challenge</option>
+            <option value="Construction_Interactive_.html">Building Construction Process — Interactive Hub</option>
+          </optgroup>
+          <optgroup label="Sustainability">
+            <option value="carbon-emissions-platform_.html">Carbon Emissions — Interactive Field Manual for Engineers</option>
+          </optgroup>
+          <optgroup label="Mathematics">
+            <option value="Tesseract_Explainer.html">The Tesseract — 4D Geometry Explainer</option>
+          </optgroup>
+        </select>
+      </div>
+      <span class="tool-count">8 tools · opens in a new tab</span>
     </div>
     <div class="tools-grid">
 
-      <div class="tool-card reveal">
+      <div class="tool-card" data-cat="construction" data-tool="stakeholder_management.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-education">Education</span>
@@ -1146,10 +1597,10 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           <span class="proj-pill">Gamification</span>
           <span class="proj-pill">Project Management</span>
         </div>
-        <a href="stakeholder_management.html" target="_blank" class="tool-btn">Launch Tool →</a>
+        <a href="stakeholder_management.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card reveal rd1">
+      <div class="tool-card" data-cat="materials" data-tool="Tensile_Testing_Lab.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Materials</span>
@@ -1165,10 +1616,10 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           <span class="proj-pill">EG4022</span>
           <span class="proj-pill">Materials Science</span>
         </div>
-        <a href="Tensile_Testing_Lab.html" target="_blank" class="tool-btn">Launch Tool →</a>
+        <a href="Tensile_Testing_Lab.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card reveal rd2">
+      <div class="tool-card" data-cat="materials" data-tool="Tensile_Fracture_Hub.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Materials</span>
@@ -1184,10 +1635,10 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           <span class="proj-pill">EG4022</span>
           <span class="proj-pill">Lecture Hub</span>
         </div>
-        <a href="Tensile_Fracture_Hub.html" target="_blank" class="tool-btn">Launch Tool →</a>
+        <a href="Tensile_Fracture_Hub.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card reveal">
+      <div class="tool-card" data-cat="materials" data-tool="Virtual_Fatigue_Lab.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Materials</span>
@@ -1203,10 +1654,10 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           <span class="proj-pill">Crack Propagation</span>
           <span class="proj-pill">EG4022</span>
         </div>
-        <a href="Virtual_Fatigue_Lab.html" target="_blank" class="tool-btn">Launch Tool →</a>
+        <a href="Virtual_Fatigue_Lab.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card reveal rd1">
+      <div class="tool-card" data-cat="materials" data-tool="AtomicBonding_.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Materials</span>
@@ -1222,10 +1673,10 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           <span class="proj-pill">Adaptive Quiz</span>
           <span class="proj-pill">EG4022</span>
         </div>
-        <a href="AtomicBonding_.html" target="_blank" class="tool-btn">Launch Tool →</a>
+        <a href="AtomicBonding_.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card reveal rd2">
+      <div class="tool-card" data-cat="maths" data-tool="Tesseract_Explainer.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-research">Mathematics</span>
@@ -1241,10 +1692,10 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           <span class="proj-pill">Applied Maths</span>
           <span class="proj-pill">EG4022</span>
         </div>
-        <a href="Tesseract_Explainer.html" target="_blank" class="tool-btn">Launch Tool →</a>
+        <a href="Tesseract_Explainer.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card reveal">
+      <div class="tool-card" data-cat="sustainability" data-tool="carbon-emissions-platform_.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-education">Sustainability</span>
@@ -1260,10 +1711,10 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           <span class="proj-pill">Sustainability</span>
           <span class="proj-pill">Net Zero</span>
         </div>
-        <a href="carbon-emissions-platform_.html" target="_blank" class="tool-btn">Launch Tool →</a>
+        <a href="carbon-emissions-platform_.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
-      <div class="tool-card reveal rd1">
+      <div class="tool-card" data-cat="construction" data-tool="Construction_Interactive_.html" hidden>
         <div class="tool-card-top">
           <div class="tool-meta">
             <span class="proj-type pt-education">Construction</span>
@@ -1279,7 +1730,7 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
           <span class="proj-pill">XP Gamification</span>
           <span class="proj-pill">Week 3</span>
         </div>
-        <a href="Construction_Interactive_.html" target="_blank" class="tool-btn">Launch Tool →</a>
+        <a href="Construction_Interactive_.html" target="_blank" rel="noopener" class="tool-btn">Launch Tool →</a>
       </div>
 
     </div>
@@ -1326,6 +1777,12 @@ footer{background:#0b0f16;padding:22px 56px;display:flex;justify-content:space-b
         <span class="pub-badge pb-wip">In Progress</span>
       </div>
     </div>
+    <a class="nexus-cta reveal" href="/fwe-nexus/">
+      <span class="nc-eyebrow">Featured research</span>
+      <span class="nc-title">WEF Nexus Europe: who governs water, energy and food?</span>
+      <span class="nc-sub">Stakeholder map · challenges and evidence · then &amp; now</span>
+      <span class="nc-go">Explore the research website <span aria-hidden="true">→</span></span>
+    </a>
   </div>
 </section>
 
@@ -1633,12 +2090,10 @@ function resetForm(){
   if(topic==='stakeholder'&&msg&&!msg.value) msg.value='Organisation I suggest adding: \n\nWhy it belongs on the map: ';
 })();
 
-// About: interactive roles, timeline and skills
+// About: role tabs and the career tower
 (function(){
   const about=document.getElementById('about'); if(!about) return;
   const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // count-up numbers in the open panel
   function countUp(panel){
     panel.querySelectorAll('.hs-n[data-to]').forEach(el=>{
       const to=+el.dataset.to, pre=el.dataset.pre||'', suf=el.dataset.suf||'';
@@ -1649,8 +2104,6 @@ function resetForm(){
       requestAnimationFrame(step);
     });
   }
-
-  // roles tabs
   const tabs=[...about.querySelectorAll('.hats [role=tab]')];
   function select(tab,focus){
     tabs.forEach(t=>{const on=t===tab; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;
@@ -1668,84 +2121,125 @@ function resetForm(){
       if(j!==null){e.preventDefault(); select(tabs[j],true);}
     });
   });
-  let counted=false;
-  new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!counted){counted=true;countUp(about.querySelector('.hat-panel:not([hidden])'));o.disconnect();}});},{threshold:0.3})
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){countUp(about.querySelector('.hat-panel:not([hidden])'));o.disconnect();}},{threshold:0.3})
     .observe(about.querySelector('.hats'));
 
-  // timeline items
-  const items=[...about.querySelectorAll('.tl-item')];
-  const note=document.getElementById('tlNote');
-  items.forEach(it=>{
-    const btn=it.querySelector('.tl-head');
-    btn.addEventListener('click',()=>{
-      const open=!it.classList.contains('is-open');
-      it.classList.toggle('is-open',open); btn.setAttribute('aria-expanded',open);
-    });
-  });
-
-  // career at a glance lanes, built from the timeline
-  const lanesEl=document.getElementById('cgLanes');
-  const NOW=2026+(new Date().getMonth()+1)/12, Y0=2016, Y1=2026+11/12;
-  const LANES=[['industry','Industry'],['study','Study'],['teaching','Teaching'],['research','Research']];
-  let i=0;
-  LANES.forEach(([type,name])=>{
-    const lane=document.createElement('div'); lane.className='cg-lane';
-    lane.innerHTML='<span class="cg-name">'+name+'</span><span class="cg-track"></span>';
-    const track=lane.querySelector('.cg-track');
-    items.filter(it=>it.dataset.type===type).forEach(it=>{
-      const s=+it.dataset.start, e=it.dataset.end==='now'?Math.min(NOW,Y1):+it.dataset.end;
-      const b=document.createElement('span'); b.className='cg-bar t-'+type+(it.dataset.end==='now'?' is-now':'');
-      b.style.left=((s-Y0)/(Y1-Y0)*100)+'%';
-      b.style.width='calc('+((e-s)/(Y1-Y0)*100)+'% - 2px)';
-      b.style.setProperty('--i',i++); b.title=it.dataset.lane;
-      b._item=it; track.appendChild(b);
-    });
-    lanesEl.appendChild(lane);
-  });
-  const bars=[...lanesEl.querySelectorAll('.cg-bar')];
-
-  // filters and skills
-  const fBtns=[...about.querySelectorAll('.tl-filters button')];
-  const sBtns=[...about.querySelectorAll('button.ex-cell')];
-  let filter='all', skill=null;
-  function apply(){
-    items.forEach(it=>{
-      it.hidden=filter!=='all'&&it.dataset.type!==filter;
-      const hit=!!skill&&it.dataset.skills.split(' ').includes(skill);
-      it.classList.toggle('is-hit',hit);
-      it.classList.toggle('is-dim',!!skill&&!hit);
-    });
-    bars.forEach(b=>b.classList.toggle('is-dim',b._item.hidden||b._item.classList.contains('is-dim')));
-    fBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
-    sBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.skill===skill));
-    if(skill){
-      const n=items.filter(it=>it.classList.contains('is-hit')).length;
-      const lbl=sBtns.find(b=>b.dataset.skill===skill).textContent;
-      note.textContent=lbl+': used in '+n+' role'+(n===1?'':'s')+', highlighted below.';
-    } else note.textContent=filter==='all'?'Click a role for details.':'Showing '+items.filter(it=>!it.hidden).length+' '+filter+' roles.';
-    progress();
+  // tower
+  const fig=document.getElementById('jFig');
+  const floors=[...about.querySelectorAll('.fl')];
+  const steps=[...about.querySelectorAll('.j-step')];
+  const jN=document.getElementById('jN'), jYear=document.getElementById('jYear'), jRole=document.getElementById('jRole');
+  let active=-2;
+  function setActive(i){
+    if(i===active) return; active=i;
+    floors.forEach((f,k)=>{f.classList.toggle('is-built',RM||k<=i); f.classList.toggle('is-active',k===i);});
+    steps.forEach((st,k)=>st.classList.toggle('is-active',k===i));
+    fig.classList.toggle('is-top',RM||i===steps.length-1);
+    if(i<0){jN.textContent='0'; jYear.textContent='Foundation'; jRole.textContent='BE Civil Engineering · Merit · GTU';}
+    else{jN.textContent=i+1; jYear.textContent=steps[i].dataset.year; jRole.textContent=steps[i].dataset.role;}
   }
-  fBtns.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f; skill=null; apply();}));
-  sBtns.forEach(b=>b.addEventListener('click',()=>{
-    skill=skill===b.dataset.skill?null:b.dataset.skill; filter='all'; apply();
-    if(skill&&window.innerWidth<=900){
-      const first=items.find(it=>it.classList.contains('is-hit'));
-      if(first) first.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
-    }
+  setActive(-1);
+  const mobile=()=>window.innerWidth<=900;
+  function pick(){
+    const line=window.innerHeight*(mobile()?0.66:0.5); let cur=-1;
+    steps.forEach((st,k)=>{if(st.getBoundingClientRect().top<=line) cur=k;});
+    setActive(cur);
+  }
+  let t=false;
+  window.addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(()=>{t=false;pick();});}},{passive:true});
+  window.addEventListener('resize',pick); pick();
+  floors.forEach((f,k)=>f.addEventListener('click',()=>{
+    const r=steps[k].getBoundingClientRect();
+    const y=window.scrollY+r.top-window.innerHeight*(mobile()?0.66:0.5)+r.height*(mobile()?0.3:0.5);
+    window.scrollTo({top:y,behavior:RM?'auto':'smooth'});
+  }));
+})();
+
+// Homepage: motion and interactions
+(function(){
+  const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // topics strip
+  const mq=document.getElementById('marquee');
+  if(mq){
+    const T=[['Geotechnical engineering','#b55e0e'],['Construction management','#b55e0e'],['Engineering education','#0d5c4f'],['SCORM & Moodle learning','#0d5c4f'],['Water–energy–food nexus','#2a62a8'],['Digital twins','#2a62a8'],['Career guidance','#7a5ba6'],['ICE & CIOB accreditation','#7a5ba6'],['Sustainability','#4e8a3a'],['Study & work in the UK','#7a5ba6']];
+    const html=T.map(([t,c])=>'<span><i style="background:'+c+'"></i>'+t.replace('&','&amp;')+'</span>').join('');
+    mq.innerHTML=RM?html:html+html;
+  }
+
+  // rotating word
+  const words=[...document.querySelectorAll('#rot .rot-w')];
+  if(words.length&&!RM){
+    let i=0;
+    setInterval(()=>{
+      const cur=words[i]; i=(i+1)%words.length; const nxt=words[i];
+      cur.classList.remove('is-on'); cur.classList.add('is-out');
+      nxt.classList.remove('is-out'); nxt.classList.add('is-on');
+      setTimeout(()=>cur.classList.remove('is-out'),600);
+    },2400);
+  }
+
+  // numbers band
+  const band=document.getElementById('band');
+  if(band){
+    const run=()=>band.querySelectorAll('.band-n').forEach((el,k)=>{
+      const to=+el.dataset.to, pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+      if(RM){el.textContent=pre+to+suf;return;}
+      const t0=performance.now(), ms=1100+k*150;
+      const step=t=>{const q=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-q,3); el.textContent=pre+Math.round(to*e)+suf; if(q<1) requestAnimationFrame(step);};
+      requestAnimationFrame(step);
+    });
+    new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){run();o.disconnect();}},{threshold:.4}).observe(band);
+  }
+
+  // reading progress + active menu link
+  const bar=document.getElementById('readBar');
+  const links=[...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let tick=false;
+  function onScroll(){
+    tick=false;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar) bar.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';
+    const y=window.scrollY+window.innerHeight*0.35; let cur=null;
+    secs.forEach(sec=>{if(sec.offsetTop<=y) cur=sec;});
+    links.forEach(a=>a.classList.toggle('is-active',!!cur&&a.getAttribute('href')==='#'+cur.id));
+  }
+  window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});
+  onScroll();
+
+  // guidance chooser
+  const gt=[...document.querySelectorAll('.g-tabs [role=tab]')];
+  function gsel(tab,focus){
+    gt.forEach(t=>{const on=t===tab; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    if(focus) tab.focus();
+  }
+  gt.forEach((t,i)=>{
+    t.addEventListener('click',()=>{gsel(t); if(window.innerWidth<=900) document.getElementById(t.getAttribute('aria-controls')).scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});});
+    t.addEventListener('keydown',e=>{
+      let j=null;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight') j=(i+1)%gt.length;
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft') j=(i-1+gt.length)%gt.length;
+      if(e.key==='Home') j=0; if(e.key==='End') j=gt.length-1;
+      if(j!==null){e.preventDefault(); gsel(gt[j],true);}
+    });
+  });
+  document.querySelectorAll('.g-cta').forEach(a=>a.addEventListener('click',()=>{
+    const sel=document.getElementById('ftype'); if(!sel) return;
+    const want=a.dataset.topic;
+    const opt=[...sel.options].find(o=>o.textContent.trim()===want||o.value===want);
+    if(opt) sel.value=opt.value;
   }));
 
-  // scroll progress along the timeline
-  const tl=document.getElementById('timeline');
-  function progress(){
-    if(RM) return;
-    const r=tl.getBoundingClientRect(), mid=window.innerHeight*0.6;
-    const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
-    tl.style.setProperty('--p',p.toFixed(3));
-  }
-  window.addEventListener('scroll',progress,{passive:true});
-  window.addEventListener('resize',progress);
-  progress();
+  // tools dropdown
+  const tsel=document.getElementById('toolSelect');
+  const cards=[...document.querySelectorAll('#tools .tool-card')];
+  function showTool(){cards.forEach(c=>{const on=c.dataset.tool===tsel.value; c.hidden=!on; if(on){c.style.animation='none'; void c.offsetWidth; c.style.animation='';}});}
+  if(tsel){tsel.addEventListener('change',showTool); showTool();}
 })();
+
+// credential flip cards
+document.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
 </script>
 </body>
 </html>
