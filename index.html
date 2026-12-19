@@ -868,6 +868,90 @@ a.band-stat .band-s{color:#8fd3c6;}
   .tool-select{min-width:100%;}
 }
 
+/* ═════════ ABOUT v3: career tower scroll story ═════════ */
+#about .about-grid{grid-template-columns:1.15fr .85fr;gap:56px;margin-top:44px;}
+.about-side{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:26px 26px 24px;}
+.about-side .expertise-cells{margin-top:0;}
+.j-head{margin-top:96px;max-width:640px;}
+.j-h3{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.1;color:var(--ink);}
+.j-h3 em{font-style:italic;color:var(--teal);}
+.j-head p{margin-top:12px;font-size:1rem;color:var(--ink-mid);font-weight:300;}
+.journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start;}
+.j-fig{position:sticky;top:92px;height:calc(100vh - 120px);max-height:680px;min-height:460px;background:var(--slate);border-radius:14px;color:#fff;padding:28px 30px 22px;display:flex;flex-direction:column;overflow:hidden;background-image:radial-gradient(circle at 30% 70%,rgba(31,154,133,.18),transparent 55%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px;}
+.j-count{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:#8fd3c6;}
+.j-year{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;margin-top:6px;}
+.j-role{font-size:.95rem;color:rgba(255,255,255,.7);margin-top:2px;min-height:1.5em;}
+.j-svg{flex:1;min-height:0;align-self:flex-start;height:100%;max-width:100%;overflow:visible;margin-top:8px;}
+.j-base .f-t{fill:#3a465c;}.j-base .f-l{fill:#2a3447;}.j-base .f-r{fill:#222b3b;}
+.fl{cursor:pointer;outline:none;}
+.fl-box{opacity:0;transform:translateY(-46px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.9,.3,1.15);}
+.fl.is-built .fl-box{opacity:1;transform:none;}
+.f-t{fill:color-mix(in srgb,var(--c) 72%,#fff);}
+.f-l{fill:var(--c);}
+.f-r{fill:color-mix(in srgb,var(--c) 68%,#000);}
+.fl polygon{stroke:rgba(255,255,255,.28);stroke-width:.8;stroke-linejoin:round;transition:filter .3s;}
+.f-w line{stroke:rgba(255,255,255,.34);stroke-width:5;stroke-linecap:butt;}
+.fl:not(.is-active).is-built .fl-box{filter:saturate(.55) brightness(.8);}
+.fl.is-active polygon{stroke:#fff;stroke-width:1.6;}
+.fl.is-active .f-w line{stroke:#ffe9a8;}
+.fl-lab{font-family:'DM Sans',sans-serif;font-size:11.5px;fill:rgba(255,255,255,.5);opacity:0;transition:opacity .4s,fill .3s;}
+.fl-yr{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.5px;}
+.fl.is-built .fl-lab{opacity:1;}
+.fl.is-active .fl-lab{fill:#fff;font-weight:600;}
+.fl:hover .fl-lab,.fl:focus-visible .fl-lab{fill:#fff;}
+.j-beacon{opacity:0;transition:opacity .5s .4s;}
+.j-fig.is-top .j-beacon{opacity:1;}
+.j-beacon line{stroke:rgba(255,255,255,.6);stroke-width:1.5;}
+.j-beacon circle{fill:#ff6b5a;animation:beacon 1.4s ease-in-out infinite;}
+@keyframes beacon{50%{opacity:.25;}}
+.j-key{display:flex;gap:14px;flex-wrap:wrap;font-size:.7rem;color:rgba(255,255,255,.6);margin-top:10px;}
+.j-key span{display:inline-flex;align-items:center;gap:6px;}
+.j-key span::before{content:'';width:9px;height:9px;border-radius:2px;background:var(--c);}
+.j-step{min-height:64vh;display:flex;align-items:center;}
+.j-step:first-child{min-height:50vh;align-items:flex-start;padding-top:8vh;}
+.j-step:last-child{min-height:70vh;}
+.j-card{width:100%;background:var(--white);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:8px;padding:26px 28px;opacity:.38;transform:scale(.97);transform-origin:left center;transition:opacity .4s,transform .4s,box-shadow .4s;}
+.j-step.is-active .j-card{opacity:1;transform:none;box-shadow:0 18px 44px rgba(28,36,50,.12);}
+.j-kick{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink-light);display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.j-kick i{width:9px;height:9px;border-radius:2px;background:var(--c);}
+.j-card h4{font-family:'Playfair Display',serif;font-weight:600;font-size:1.4rem;line-height:1.2;color:var(--ink);}
+.j-org{font-size:.82rem;color:var(--teal);font-weight:500;margin:4px 0 12px;}
+.j-card p{font-size:.93rem;line-height:1.75;color:var(--ink-mid);font-weight:300;}
+.j-card p a{color:var(--teal);font-weight:600;}
+.j-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.j-card li{font-size:.72rem;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);}
+@media(max-width:1180px){.fl-lab{display:none;}.j-svg{align-self:center;}}
+@media(max-width:900px){
+  #about .about-grid{grid-template-columns:1fr;gap:28px;}
+  .j-head{margin-top:64px;}
+  .journey{grid-template-columns:1fr;gap:0;}
+  .j-fig{top:64px;height:236px;min-height:0;z-index:2;margin:0 -24px;border-radius:0;flex-direction:row;align-items:center;padding:16px 24px;gap:8px;box-shadow:0 10px 24px rgba(28,36,50,.25);}
+  .j-hud{flex:1;min-width:0;}
+  .j-year{font-size:1.5rem;}
+  .j-role{font-size:.82rem;}
+  .j-svg{flex:0 0 auto;height:100%;width:auto;margin:0;}
+  .j-key{display:none;}
+  .j-steps{position:relative;z-index:1;}
+  .j-step,.j-step:last-child{min-height:58vh;}
+  .j-step:first-child{min-height:44vh;padding-top:28px;}
+  .j-card{padding:22px 20px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .fl-box{opacity:1;transform:none;transition:none;}
+  .fl-lab{opacity:1;}
+  .j-beacon{opacity:1;}.j-beacon circle{animation:none;}
+  .j-step,.j-step:first-child,.j-step:last-child{min-height:0;padding:10px 0;}
+  .j-card{opacity:1;transform:none;transition:none;}
+  .fl:not(.is-active).is-built .fl-box{filter:none;}
+}
+
+/* logo: three stacked storeys (industry, teaching, research) */
+.nav-mark{flex-shrink:0;overflow:visible;}
+.lg-s{transition:transform .35s cubic-bezier(.2,.9,.3,1.3);}
+.nav-brand:hover .lg-3,.nav-brand:focus-visible .lg-3{transform:translateY(-3px);}
+.nav-brand:hover .lg-1,.nav-brand:focus-visible .lg-1{transform:translateY(3px);}
+@media(prefers-reduced-motion:reduce){.lg-s{transition:none;}}
+
 </style>
 </head>
 <body>
@@ -875,7 +959,7 @@ a.band-stat .band-s{color:#8fd3c6;}
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-brand">
-    <div class="nav-logo">VL</div>
+    <svg class="nav-mark" viewBox="0 -3 40 46" width="40" height="46" aria-hidden="true"><g class="lg-s lg-1"><polygon fill="#b55e0e" points="6,27.0 20,34.5 20,40.0 6,32.5"/><polygon fill="#b55e0e" style="filter:brightness(.7)" points="34,27.0 20,34.5 20,40.0 34,32.5"/><polygon fill="#b55e0e" style="filter:brightness(1.28)" points="20,19.5 34,27.0 20,34.5 6,27.0"/></g><g class="lg-s lg-2"><polygon fill="#0d5c4f" points="6,19.0 20,26.5 20,32.0 6,24.5"/><polygon fill="#0d5c4f" style="filter:brightness(.7)" points="34,19.0 20,26.5 20,32.0 34,24.5"/><polygon fill="#0d5c4f" style="filter:brightness(1.28)" points="20,11.5 34,19.0 20,26.5 6,19.0"/></g><g class="lg-s lg-3"><polygon fill="#2a62a8" points="6,11.0 20,18.5 20,24.0 6,16.5"/><polygon fill="#2a62a8" style="filter:brightness(.7)" points="34,11.0 20,18.5 20,24.0 34,16.5"/><polygon fill="#2a62a8" style="filter:brightness(1.28)" points="20,3.5 34,11.0 20,18.5 6,11.0"/></g></svg>
     <div>
       <div class="nav-text-name">Vismay Loliyaniya</div>
       <div class="nav-text-role">GMICE · Educator · Researcher<span class="role-extra"> · Career Advisor</span></div>
@@ -992,7 +1076,6 @@ a.band-stat .band-s{color:#8fd3c6;}
     <div class="about-grid">
       <div class="about-left reveal">
         <p class="about-lead">I am a <strong>civil engineer, lecturer and researcher</strong> with ten years across infrastructure delivery, higher education and digital learning, in India and the UK. Pick a side of my work:</p>
-
         <div class="hats" role="tablist" aria-label="Sides of my work">
           <button type="button" role="tab" id="hat-eng" aria-controls="hp-eng" aria-selected="true">Engineer</button>
           <button type="button" role="tab" id="hat-edu" aria-controls="hp-edu" aria-selected="false" tabindex="-1">Educator</button>
@@ -1039,157 +1122,157 @@ a.band-stat .band-s{color:#8fd3c6;}
           </div>
           <a class="hat-link" href="#services">How I can help <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="creds">
-          <div class="creds-lbl">Qualifications &amp; memberships</div>
-          <div class="creds-row">
-            <span class="cred cred--edu">MSc Civil Engineering · Distinction · UWL</span>
-            <span class="cred cred--edu">BE Civil Engineering · Merit · GTU</span>
-            <span class="cred">GMICE</span>
-            <span class="cred">GradIStructE</span>
-            <span class="cred">CIOB Educator Pathway</span>
-            <span class="cred">CSCS</span>
-            <span class="cred cred--wip">FHEA · in progress</span>
-          </div>
-          <a class="creds-more" href="#skills">All memberships <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="about-side reveal rd1">
+        <div class="creds-lbl">Qualifications &amp; memberships</div>
+        <div class="creds-row">
+          <span class="cred cred--edu">MSc Civil Engineering · Distinction · UWL</span>
+          <span class="cred cred--edu">BE Civil Engineering · Merit · GTU</span>
+          <span class="cred">GMICE</span>
+          <span class="cred">GradIStructE</span>
+          <span class="cred">CIOB Educator Pathway</span>
+          <span class="cred">CSCS</span>
+          <span class="cred cred--wip">FHEA · in progress</span>
         </div>
-
-        <div class="skills-pick">
-          <div class="creds-lbl" id="skills-pick-lbl">Tap a skill to see where I used it</div>
-          <div class="expertise-cells" role="group" aria-labelledby="skills-pick-lbl">
-            <button type="button" class="ex-cell" data-skill="civil" aria-pressed="false">Civil &amp; Geotechnical Engineering</button>
-            <button type="button" class="ex-cell" data-skill="site" aria-pressed="false">Construction &amp; Site Management</button>
-            <button type="button" class="ex-cell" data-skill="teach" aria-pressed="false">Higher Education Teaching</button>
-            <button type="button" class="ex-cell" data-skill="curr" aria-pressed="false">Curriculum &amp; Programme Leadership</button>
-            <button type="button" class="ex-cell" data-skill="research" aria-pressed="false">WEF Nexus &amp; Digital Twin Research</button>
-            <button type="button" class="ex-cell" data-skill="scorm" aria-pressed="false">SCORM &amp; Moodle Digital Learning</button>
-          </div>
+        <a class="creds-more" href="#skills">All memberships <span aria-hidden="true">→</span></a>
+        <div class="creds-lbl" style="margin-top:28px">What I work on</div>
+        <div class="expertise-cells">
+          <div class="ex-cell">Civil &amp; Geotechnical Engineering</div>
+          <div class="ex-cell">Construction &amp; Site Management</div>
+          <div class="ex-cell">Higher Education Teaching</div>
+          <div class="ex-cell">Curriculum &amp; Programme Leadership</div>
+          <div class="ex-cell">WEF Nexus &amp; Digital Twin Research</div>
+          <div class="ex-cell">SCORM &amp; Moodle Digital Learning</div>
         </div>
       </div>
+    </div>
 
-      <div class="about-right reveal rd1">
-        <div class="career-glance" aria-hidden="true">
-          <div class="cg-head">Career at a glance <span>approximate dates</span></div>
-          <div class="cg-lanes" id="cgLanes"></div>
-          <div class="cg-axis"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
+    <div class="j-head reveal">
+      <div class="section-eyebrow">The journey</div>
+      <h3 class="j-h3">A career built <em>floor by floor</em></h3>
+      <p>Scroll to build it. Every role adds a storey, on a foundation laid in Gujarat.</p>
+    </div>
+    <div class="journey" id="journey">
+      <div class="j-fig" id="jFig">
+        <div class="j-hud" aria-hidden="true">
+          <div class="j-count"><span id="jN">0</span> / 8 floors</div>
+          <div class="j-year" id="jYear">Foundation</div>
+          <div class="j-role" id="jRole">BE Civil Engineering · Merit · GTU</div>
         </div>
-
-        <div class="tl-filters" role="group" aria-label="Show in timeline">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="industry" aria-pressed="false"><i class="t-industry"></i>Industry</button>
-          <button type="button" data-f="teaching" aria-pressed="false"><i class="t-teaching"></i>Teaching</button>
-          <button type="button" data-f="research" aria-pressed="false"><i class="t-research"></i>Research</button>
-          <button type="button" data-f="study" aria-pressed="false"><i class="t-study"></i>Study</button>
-        </div>
-        <p class="tl-note" id="tlNote" aria-live="polite">Click a role for details.</p>
-
-        <div class="timeline" id="timeline">
-          <span class="tl-fill" aria-hidden="true"></span>
-          <div class="tl-item is-now" data-type="teaching" data-skills="teach curr scorm" data-start="2025.7" data-end="now" data-lane="Lecturer, UEL">
-            <div class="tl-yr">2025–NOW</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Lecturer in Engineering &amp; NCUK Foundation Lecturer</span>
-                <span class="tl-org">University of East London via Malvern International PLC · London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Engineering &amp; construction module delivery; Module Lead for assessments; SCORM &amp; Moodle digital content development</div>
-                <div class="tl-tags"><span>Teaching</span><span>Curriculum</span><span>SCORM &amp; Moodle</span></div>
-              </div>
-            </div>
+        <svg class="j-svg" viewBox="0 0 300 500" role="img" aria-label="A building that gains one floor for each role in my career, from civil engineer in 2016 to lecturer and research lead today">
+          <ellipse cx="150" cy="462" rx="150" ry="30" fill="rgba(0,0,0,.25)"/>
+          <g class="j-base"><polygon class="f-l" points="35,396 150,462 150,478 35,412"/><polygon class="f-r" points="265,396 150,462 150,478 265,412"/><polygon class="f-t" points="150,330 265,396 150,462 35,396"/></g>
+          <g id="jFloors">
+          <g class="fl" data-i="0" style="--c:#c9731f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,355 150,410 150,444 55,389"/><polygon class="f-r" points="245,355 150,410 150,444 245,389"/><polygon class="f-t" points="150,300 245,355 150,410 55,355"/><g class="f-w"><line x1="84" y1="378" x2="84" y2="392"/><line x1="103" y1="389" x2="103" y2="403"/><line x1="122" y1="400" x2="122" y2="414"/><line x1="179" y1="405" x2="179" y2="419"/><line x1="198" y1="394" x2="198" y2="408"/><line x1="217" y1="383" x2="217" y2="397"/></g></g>
+            <text class="fl-lab" x="262" y="384.0"><tspan class="fl-yr">2016–21</tspan><tspan dx="8">Civil Engineer</tspan></text>
+          </g>
+          <g class="fl" data-i="1" style="--c:#c9731f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,317 150,372 150,406 55,351"/><polygon class="f-r" points="245,317 150,372 150,406 245,351"/><polygon class="f-t" points="150,262 245,317 150,372 55,317"/><g class="f-w"><line x1="84" y1="340" x2="84" y2="354"/><line x1="103" y1="351" x2="103" y2="365"/><line x1="122" y1="362" x2="122" y2="376"/><line x1="179" y1="367" x2="179" y2="381"/><line x1="198" y1="356" x2="198" y2="370"/><line x1="217" y1="345" x2="217" y2="359"/></g></g>
+            <text class="fl-lab" x="262" y="346.0"><tspan class="fl-yr">2021–22</tspan><tspan dx="8">Project Manager</tspan></text>
+          </g>
+          <g class="fl" data-i="2" style="--c:#c9731f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,279 150,334 150,368 55,313"/><polygon class="f-r" points="245,279 150,334 150,368 245,313"/><polygon class="f-t" points="150,224 245,279 150,334 55,279"/><g class="f-w"><line x1="84" y1="302" x2="84" y2="316"/><line x1="103" y1="313" x2="103" y2="327"/><line x1="122" y1="324" x2="122" y2="338"/><line x1="179" y1="329" x2="179" y2="343"/><line x1="198" y1="318" x2="198" y2="332"/><line x1="217" y1="307" x2="217" y2="321"/></g></g>
+            <text class="fl-lab" x="262" y="308.0"><tspan class="fl-yr">2022–23</tspan><tspan dx="8">Geotechnical Engineer</tspan></text>
+          </g>
+          <g class="fl" data-i="3" style="--c:#64748f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,241 150,296 150,330 55,275"/><polygon class="f-r" points="245,241 150,296 150,330 245,275"/><polygon class="f-t" points="150,186 245,241 150,296 55,241"/><g class="f-w"><line x1="84" y1="264" x2="84" y2="278"/><line x1="103" y1="275" x2="103" y2="289"/><line x1="122" y1="286" x2="122" y2="300"/><line x1="179" y1="291" x2="179" y2="305"/><line x1="198" y1="280" x2="198" y2="294"/><line x1="217" y1="269" x2="217" y2="283"/></g></g>
+            <text class="fl-lab" x="262" y="270.0"><tspan class="fl-yr">2023–24</tspan><tspan dx="8">MSc, Distinction</tspan></text>
+          </g>
+          <g class="fl" data-i="4" style="--c:#3f7fd0" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,203 150,258 150,292 55,237"/><polygon class="f-r" points="245,203 150,258 150,292 245,237"/><polygon class="f-t" points="150,148 245,203 150,258 55,203"/><g class="f-w"><line x1="84" y1="226" x2="84" y2="240"/><line x1="103" y1="237" x2="103" y2="251"/><line x1="122" y1="248" x2="122" y2="262"/><line x1="179" y1="253" x2="179" y2="267"/><line x1="198" y1="242" x2="198" y2="256"/><line x1="217" y1="231" x2="217" y2="245"/></g></g>
+            <text class="fl-lab" x="262" y="232.0"><tspan class="fl-yr">2024–now</tspan><tspan dx="8">Research Lead</tspan></text>
+          </g>
+          <g class="fl" data-i="5" style="--c:#c9731f" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,165 150,220 150,254 55,199"/><polygon class="f-r" points="245,165 150,220 150,254 245,199"/><polygon class="f-t" points="150,110 245,165 150,220 55,165"/><g class="f-w"><line x1="84" y1="188" x2="84" y2="202"/><line x1="103" y1="199" x2="103" y2="213"/><line x1="122" y1="210" x2="122" y2="224"/><line x1="179" y1="215" x2="179" y2="229"/><line x1="198" y1="204" x2="198" y2="218"/><line x1="217" y1="193" x2="217" y2="207"/></g></g>
+            <text class="fl-lab" x="262" y="194.0"><tspan class="fl-yr">2024–25</tspan><tspan dx="8">Site Manager</tspan></text>
+          </g>
+          <g class="fl" data-i="6" style="--c:#1f9a85" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,127 150,182 150,216 55,161"/><polygon class="f-r" points="245,127 150,182 150,216 245,161"/><polygon class="f-t" points="150,72 245,127 150,182 55,127"/><g class="f-w"><line x1="84" y1="150" x2="84" y2="164"/><line x1="103" y1="161" x2="103" y2="175"/><line x1="122" y1="172" x2="122" y2="186"/><line x1="179" y1="177" x2="179" y2="191"/><line x1="198" y1="166" x2="198" y2="180"/><line x1="217" y1="155" x2="217" y2="169"/></g></g>
+            <text class="fl-lab" x="262" y="156.0"><tspan class="fl-yr">2025</tspan><tspan dx="8">Programme Manager</tspan></text>
+          </g>
+          <g class="fl" data-i="7" style="--c:#1f9a85" tabindex="-1">
+            <g class="fl-box"><polygon class="f-l" points="55,89 150,144 150,178 55,123"/><polygon class="f-r" points="245,89 150,144 150,178 245,123"/><polygon class="f-t" points="150,34 245,89 150,144 55,89"/><g class="f-w"><line x1="84" y1="112" x2="84" y2="126"/><line x1="103" y1="123" x2="103" y2="137"/><line x1="122" y1="134" x2="122" y2="148"/><line x1="179" y1="139" x2="179" y2="153"/><line x1="198" y1="128" x2="198" y2="142"/><line x1="217" y1="117" x2="217" y2="131"/></g></g>
+            <text class="fl-lab" x="262" y="118.0"><tspan class="fl-yr">2025–now</tspan><tspan dx="8">Lecturer in Engineering</tspan></text>
+          </g>
+          </g>
+          <g class="j-beacon"><line x1="150" y1="34" x2="150" y2="6"/><circle cx="150" cy="6" r="4"/></g>
+        </svg>
+        <div class="j-key" aria-hidden="true"><span style="--c:#c9731f">Industry</span><span style="--c:#64748f">Study</span><span style="--c:#3f7fd0">Research</span><span style="--c:#1f9a85">Teaching</span></div>
+      </div>
+      <div class="j-steps">
+        <article class="j-step" data-i="0" data-year="2016–2021" data-role="Civil Engineer" style="--c:#c9731f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Industry · 2016–2021</div>
+            <h4>Civil Engineer (Junior → Assistant)</h4>
+            <div class="j-org">PSY Group of Construction &amp; Vahanvati Corporation · Gujarat, India</div>
+            <p>Where it started: supervising commercial and residential builds across Gujarat, and learning how a drawing becomes a building.</p>
+            <ul><li>£10M+ of projects</li><li>Commercial &amp; residential</li></ul>
           </div>
-          <div class="tl-item is-now" data-type="research" data-skills="research" data-start="2024" data-end="now" data-lane="Research Lead, UWL">
-            <div class="tl-yr">2024–NOW</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Research Lead — WEF Nexus &amp; Digital Twin</span>
-                <span class="tl-org">University of West London · London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Digital twin project for constructed wetland monitoring using IoT &amp; AI; EU policy evaluation &amp; stakeholder mapping. <a href="/fwe-nexus/">See the research website →</a></div>
-                <div class="tl-tags"><span>WEF Nexus</span><span>Digital twin</span><span>IoT &amp; AI</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="1" data-year="2021–2022" data-role="Project Manager" style="--c:#c9731f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Industry · 2021–2022</div>
+            <h4>Project Manager / Senior Civil Engineer</h4>
+            <div class="j-org">Teracon Projects · Ahmedabad, India</div>
+            <p>Stepped up to run multi-storey projects: budgets, programmes and people.</p>
+            <ul><li>£30M+ of projects</li><li>5% under budget</li><li>−20% delays</li></ul>
           </div>
-          <div class="tl-item" data-type="teaching" data-skills="teach curr" data-start="2025.25" data-end="2025.7" data-lane="Programme Manager, Caspian">
-            <div class="tl-yr">APR–SEP 2025</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Programme Manager / Lecturer in Construction</span>
-                <span class="tl-org">Caspian School of Academics · London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Curriculum design &amp; QA for BTEC &amp; HNC programmes; promoted to Programme Manager</div>
-                <div class="tl-tags"><span>Curriculum</span><span>Quality assurance</span><span>Teaching</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="2" data-year="2022–2023" data-role="Geotechnical Engineer" style="--c:#c9731f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Industry · 2022–2023</div>
+            <h4>Geotechnical Engineer</h4>
+            <div class="j-org">FAMS Design Solutions · Mumbai, India</div>
+            <p>Went below ground, leading geotechnical investigations for major infrastructure projects.</p>
+            <ul><li>5+ major projects</li><li>+20% efficiency</li></ul>
           </div>
-          <div class="tl-item" data-type="industry" data-skills="site" data-start="2024.92" data-end="2025.3" data-lane="Site Manager, Prime Phenix">
-            <div class="tl-yr">DEC 2024–APR 2025</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Site Manager / Technical Head</span>
-                <span class="tl-org">Prime Phenix · London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Managed £15M+ residential project; 15% delay reduction; 100% CDM &amp; HSE compliance</div>
-                <div class="tl-tags"><span>£15M+</span><span>−15% delays</span><span>100% CDM &amp; HSE</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="3" data-year="2023–2024" data-role="MSc, Distinction" style="--c:#64748f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Study · 2023–2024</div>
+            <h4>MSc Civil Engineering — Distinction</h4>
+            <div class="j-org">University of West London · London</div>
+            <p>Moved to London to study geotechnical engineering, resilient infrastructure and digital innovation.</p>
+            <ul><li>Distinction</li><li>Geotechnics</li><li>Digital innovation</li></ul>
           </div>
-          <div class="tl-item" data-type="study" data-skills="civil research" data-start="2023" data-end="2024" data-lane="MSc, UWL">
-            <div class="tl-yr">2023–2024</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">MSc Civil Engineering — Distinction</span>
-                <span class="tl-org">University of West London</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Geotechnical engineering, resilient infrastructure &amp; digital innovation</div>
-                <div class="tl-tags"><span>Distinction</span><span>Geotechnics</span><span>Digital innovation</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="4" data-year="2024–now" data-role="Research Lead" style="--c:#3f7fd0">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Research · 2024–now</div>
+            <h4>Research Lead — WEF Nexus &amp; Digital Twin</h4>
+            <div class="j-org">University of West London · London</div>
+            <p>Stayed on to lead research: a digital twin for constructed wetland monitoring using IoT and AI, plus EU policy evaluation and stakeholder mapping. <a href="/fwe-nexus/">See the research website →</a></p>
+            <ul><li>WEF Nexus</li><li>Digital twin</li><li>IoT &amp; AI</li></ul>
           </div>
-          <div class="tl-item" data-type="industry" data-skills="civil" data-start="2022" data-end="2023" data-lane="Geotechnical Engineer, FAMS">
-            <div class="tl-yr">2022–2023</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Geotechnical Engineer</span>
-                <span class="tl-org">FAMS Design Solutions · Mumbai, India</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Led geotechnical investigations for 5+ major infrastructure projects; 20% efficiency gain</div>
-                <div class="tl-tags"><span>5+ projects</span><span>+20% efficiency</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="5" data-year="Dec 2024–Apr 2025" data-role="Site Manager" style="--c:#c9731f">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Industry · Dec 2024–Apr 2025</div>
+            <h4>Site Manager / Technical Head</h4>
+            <div class="j-org">Prime Phenix · London</div>
+            <p>Back on site, this time in the UK, managing a residential project under CDM regulations.</p>
+            <ul><li>£15M+ project</li><li>−15% delays</li><li>100% CDM &amp; HSE</li></ul>
           </div>
-          <div class="tl-item" data-type="industry" data-skills="civil site" data-start="2021" data-end="2022" data-lane="Project Manager, Teracon">
-            <div class="tl-yr">2021–2022</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Project Manager / Senior Civil Engineer</span>
-                <span class="tl-org">Teracon Projects · Ahmedabad, India</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Managed £30M+ multi-storey projects; 5% under budget; 20% delay reduction</div>
-                <div class="tl-tags"><span>£30M+</span><span>5% under budget</span><span>−20% delays</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="6" data-year="Apr–Sep 2025" data-role="Programme Manager" style="--c:#1f9a85">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Teaching · Apr–Sep 2025</div>
+            <h4>Programme Manager / Lecturer in Construction</h4>
+            <div class="j-org">Caspian School of Academics · London</div>
+            <p>Into the classroom: curriculum design and quality assurance for BTEC and HNC programmes, and a promotion to Programme Manager.</p>
+            <ul><li>BTEC &amp; HNC</li><li>Curriculum</li><li>Quality assurance</li></ul>
           </div>
-          <div class="tl-item" data-type="industry" data-skills="civil site" data-start="2016" data-end="2021" data-lane="Civil Engineer, PSY &amp; Vahanvati">
-            <div class="tl-yr">2016–2021</div>
-            <div class="tl-content">
-              <button type="button" class="tl-head" aria-expanded="false">
-                <span class="tl-role">Civil Engineer (Junior → Assistant)</span>
-                <span class="tl-org">PSY Group of Construction &amp; Vahanvati Corporation · India</span>
-              </button>
-              <div class="tl-more">
-                <div class="tl-desc">Supervised £10M+ commercial &amp; residential projects across Gujarat</div>
-                <div class="tl-tags"><span>£10M+</span><span>Commercial &amp; residential</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="j-step" data-i="7" data-year="2025–now" data-role="Lecturer in Engineering" style="--c:#1f9a85">
+          <div class="j-card">
+            <div class="j-kick"><i></i>Teaching · 2025–now</div>
+            <h4>Lecturer in Engineering &amp; NCUK Foundation Lecturer</h4>
+            <div class="j-org">University of East London via Malvern International PLC · London</div>
+            <p>Today: delivering engineering and construction modules, leading assessments, and building interactive SCORM and Moodle learning content.</p>
+            <ul><li>Module Lead</li><li>SCORM &amp; Moodle</li><li>8 student tools</li></ul>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </div>
@@ -1915,12 +1998,10 @@ function resetForm(){
   if(topic==='stakeholder'&&msg&&!msg.value) msg.value='Organisation I suggest adding: \n\nWhy it belongs on the map: ';
 })();
 
-// About: interactive roles, timeline and skills
+// About: role tabs and the career tower
 (function(){
   const about=document.getElementById('about'); if(!about) return;
   const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // count-up numbers in the open panel
   function countUp(panel){
     panel.querySelectorAll('.hs-n[data-to]').forEach(el=>{
       const to=+el.dataset.to, pre=el.dataset.pre||'', suf=el.dataset.suf||'';
@@ -1931,8 +2012,6 @@ function resetForm(){
       requestAnimationFrame(step);
     });
   }
-
-  // roles tabs
   const tabs=[...about.querySelectorAll('.hats [role=tab]')];
   function select(tab,focus){
     tabs.forEach(t=>{const on=t===tab; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;
@@ -1950,83 +2029,38 @@ function resetForm(){
       if(j!==null){e.preventDefault(); select(tabs[j],true);}
     });
   });
-  let counted=false;
-  new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!counted){counted=true;countUp(about.querySelector('.hat-panel:not([hidden])'));o.disconnect();}});},{threshold:0.3})
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){countUp(about.querySelector('.hat-panel:not([hidden])'));o.disconnect();}},{threshold:0.3})
     .observe(about.querySelector('.hats'));
 
-  // timeline items
-  const items=[...about.querySelectorAll('.tl-item')];
-  const note=document.getElementById('tlNote');
-  items.forEach(it=>{
-    const btn=it.querySelector('.tl-head');
-    btn.addEventListener('click',()=>{
-      const open=!it.classList.contains('is-open');
-      it.classList.toggle('is-open',open); btn.setAttribute('aria-expanded',open);
-    });
-  });
-
-  // career at a glance lanes, built from the timeline
-  const lanesEl=document.getElementById('cgLanes');
-  const NOW=2026+(new Date().getMonth()+1)/12, Y0=2016, Y1=2026+11/12;
-  const LANES=[['industry','Industry'],['study','Study'],['teaching','Teaching'],['research','Research']];
-  let i=0;
-  LANES.forEach(([type,name])=>{
-    const lane=document.createElement('div'); lane.className='cg-lane';
-    lane.innerHTML='<span class="cg-name">'+name+'</span><span class="cg-track"></span>';
-    const track=lane.querySelector('.cg-track');
-    items.filter(it=>it.dataset.type===type).forEach(it=>{
-      const s=+it.dataset.start, e=it.dataset.end==='now'?Math.min(NOW,Y1):+it.dataset.end;
-      const b=document.createElement('span'); b.className='cg-bar t-'+type+(it.dataset.end==='now'?' is-now':'');
-      b.style.left=((s-Y0)/(Y1-Y0)*100)+'%';
-      b.style.width='calc('+((e-s)/(Y1-Y0)*100)+'% - 2px)';
-      b.style.setProperty('--i',i++); b.title=it.dataset.lane;
-      b._item=it; track.appendChild(b);
-    });
-    lanesEl.appendChild(lane);
-  });
-  const bars=[...lanesEl.querySelectorAll('.cg-bar')];
-
-  // filters and skills
-  const fBtns=[...about.querySelectorAll('.tl-filters button')];
-  const sBtns=[...about.querySelectorAll('button.ex-cell')];
-  let filter='all', skill=null;
-  function apply(){
-    items.forEach(it=>{
-      it.hidden=filter!=='all'&&it.dataset.type!==filter;
-      const hit=!!skill&&it.dataset.skills.split(' ').includes(skill);
-      it.classList.toggle('is-hit',hit);
-      it.classList.toggle('is-dim',!!skill&&!hit);
-    });
-    bars.forEach(b=>b.classList.toggle('is-dim',b._item.hidden||b._item.classList.contains('is-dim')));
-    fBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
-    sBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.skill===skill));
-    if(skill){
-      const n=items.filter(it=>it.classList.contains('is-hit')).length;
-      const lbl=sBtns.find(b=>b.dataset.skill===skill).textContent;
-      note.textContent=lbl+': used in '+n+' role'+(n===1?'':'s')+', highlighted below.';
-    } else note.textContent=filter==='all'?'Click a role for details.':'Showing '+items.filter(it=>!it.hidden).length+' '+filter+' roles.';
-    progress();
+  // tower
+  const fig=document.getElementById('jFig');
+  const floors=[...about.querySelectorAll('.fl')];
+  const steps=[...about.querySelectorAll('.j-step')];
+  const jN=document.getElementById('jN'), jYear=document.getElementById('jYear'), jRole=document.getElementById('jRole');
+  let active=-2;
+  function setActive(i){
+    if(i===active) return; active=i;
+    floors.forEach((f,k)=>{f.classList.toggle('is-built',RM||k<=i); f.classList.toggle('is-active',k===i);});
+    steps.forEach((st,k)=>st.classList.toggle('is-active',k===i));
+    fig.classList.toggle('is-top',RM||i===steps.length-1);
+    if(i<0){jN.textContent='0'; jYear.textContent='Foundation'; jRole.textContent='BE Civil Engineering · Merit · GTU';}
+    else{jN.textContent=i+1; jYear.textContent=steps[i].dataset.year; jRole.textContent=steps[i].dataset.role;}
   }
-  fBtns.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f; skill=null; apply();}));
-  sBtns.forEach(b=>b.addEventListener('click',()=>{
-    skill=skill===b.dataset.skill?null:b.dataset.skill; filter='all'; apply();
-    if(skill&&window.innerWidth<=900){
-      const first=items.find(it=>it.classList.contains('is-hit'));
-      if(first) first.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
-    }
+  setActive(-1);
+  const mobile=()=>window.innerWidth<=900;
+  function pick(){
+    const line=window.innerHeight*(mobile()?0.66:0.5); let cur=-1;
+    steps.forEach((st,k)=>{if(st.getBoundingClientRect().top<=line) cur=k;});
+    setActive(cur);
+  }
+  let t=false;
+  window.addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(()=>{t=false;pick();});}},{passive:true});
+  window.addEventListener('resize',pick); pick();
+  floors.forEach((f,k)=>f.addEventListener('click',()=>{
+    const r=steps[k].getBoundingClientRect();
+    const y=window.scrollY+r.top-window.innerHeight*(mobile()?0.66:0.5)+r.height*(mobile()?0.3:0.5);
+    window.scrollTo({top:y,behavior:RM?'auto':'smooth'});
   }));
-
-  // scroll progress along the timeline
-  const tl=document.getElementById('timeline');
-  function progress(){
-    if(RM) return;
-    const r=tl.getBoundingClientRect(), mid=window.innerHeight*0.6;
-    const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
-    tl.style.setProperty('--p',p.toFixed(3));
-  }
-  window.addEventListener('scroll',progress,{passive:true});
-  window.addEventListener('resize',progress);
-  progress();
 })();
 
 // Homepage: motion and interactions
