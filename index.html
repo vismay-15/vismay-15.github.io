@@ -952,6 +952,29 @@ a.band-stat .band-s{color:#8fd3c6;}
 .nav-brand:hover .lg-1,.nav-brand:focus-visible .lg-1{transform:translateY(3px);}
 @media(prefers-reduced-motion:reduce){.lg-s{transition:none;}}
 
+/* credentials wall */
+.about-side{padding:26px 24px 22px;}
+.cq-head{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--ink);margin-bottom:6px;}
+.cq-lbl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-light);margin:16px 0 6px;}
+.cq-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.cq{--c:var(--slate-mid);display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:14px;padding:9px 12px 9px 9px;border:1px solid var(--border);border-radius:10px;background:var(--off);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s,opacity .5s;transition-delay:0s,0s,0s,0s,calc(var(--i)*70ms);}
+.cq--deg{--c:var(--teal);}
+.cq--wip{--c:var(--amber);border-style:dashed;background:var(--amber-light);}
+.reveal:not(.in) .cq{opacity:0;}
+.cq:hover{transform:translateX(5px);border-color:var(--c);background:var(--white);box-shadow:0 8px 20px rgba(28,36,50,.08);}
+.cq-m{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:'DM Mono',monospace;font-size:.62rem;font-weight:500;letter-spacing:.5px;color:#fff;background:var(--c);box-shadow:0 0 0 3px var(--white),0 0 0 4.5px var(--c);transition:transform .5s cubic-bezier(.2,.9,.3,1.3);}
+.cq:hover .cq-m{transform:rotate(-8deg) scale(1.08);}
+.cq--wip .cq-m{background:var(--white);color:var(--amber);box-shadow:none;border:2px dashed var(--amber);animation:wipSpin 14s linear infinite;}
+@keyframes wipSpin{to{transform:rotate(360deg);}}
+.cq--wip .cq-m{position:relative;}
+.cq-t{display:flex;flex-direction:column;min-width:0;}
+.cq-t strong{font-size:.92rem;font-weight:600;color:var(--ink);line-height:1.25;}
+.cq-t span{font-size:.72rem;color:var(--ink-light);line-height:1.35;}
+.cq-s{font-size:.8rem;color:var(--c);font-weight:700;}
+.cq--wip .cq-s{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:1.2px;text-transform:uppercase;font-weight:500;}
+.about-side .creds-more{margin-top:16px;}
+@media(prefers-reduced-motion:reduce){.cq--wip .cq-m{animation:none;}.cq{transition:none;}.reveal:not(.in) .cq{opacity:1;}}
+
 </style>
 </head>
 <body>
@@ -1122,19 +1145,6 @@ a.band-stat .band-s{color:#8fd3c6;}
           </div>
           <a class="hat-link" href="#services">How I can help <span aria-hidden="true">→</span></a>
         </div>
-      </div>
-      <div class="about-side reveal rd1">
-        <div class="creds-lbl">Qualifications &amp; memberships</div>
-        <div class="creds-row">
-          <span class="cred cred--edu">MSc Civil Engineering · Distinction · UWL</span>
-          <span class="cred cred--edu">BE Civil Engineering · Merit · GTU</span>
-          <span class="cred">GMICE</span>
-          <span class="cred">GradIStructE</span>
-          <span class="cred">CIOB Educator Pathway</span>
-          <span class="cred">CSCS</span>
-          <span class="cred cred--wip">FHEA · in progress</span>
-        </div>
-        <a class="creds-more" href="#skills">All memberships <span aria-hidden="true">→</span></a>
         <div class="creds-lbl" style="margin-top:28px">What I work on</div>
         <div class="expertise-cells">
           <div class="ex-cell">Civil &amp; Geotechnical Engineering</div>
@@ -1144,6 +1154,26 @@ a.band-stat .band-s{color:#8fd3c6;}
           <div class="ex-cell">WEF Nexus &amp; Digital Twin Research</div>
           <div class="ex-cell">SCORM &amp; Moodle Digital Learning</div>
         </div>
+      </div>
+      <div class="about-side reveal rd1">
+        <div class="cq-head">Qualifications &amp; memberships</div>
+        <div class="cq-lbl">Degrees</div>
+        <ul class="cq-list">
+          <li class="cq cq--deg" style="--i:0"><span class="cq-m" aria-hidden="true">MSc</span><span class="cq-t"><strong>MSc Civil Engineering</strong><span>Distinction · University of West London</span></span><span class="cq-s">✓</span></li>
+          <li class="cq cq--deg" style="--i:1"><span class="cq-m" aria-hidden="true">BE</span><span class="cq-t"><strong>BE Civil Engineering</strong><span>Merit · Gujarat Technological University</span></span><span class="cq-s">✓</span></li>
+        </ul>
+        <div class="cq-lbl">Professional bodies</div>
+        <ul class="cq-list">
+          <li class="cq " style="--i:2"><span class="cq-m" aria-hidden="true">ICE</span><span class="cq-t"><strong>GMICE</strong><span>Graduate Member · Institution of Civil Engineers</span></span><span class="cq-s">✓</span></li>
+          <li class="cq " style="--i:3"><span class="cq-m" aria-hidden="true" style="font-size:.5rem;letter-spacing:0">IStructE</span><span class="cq-t"><strong>GradIStructE</strong><span>Graduate Member · Institution of Structural Engineers</span></span><span class="cq-s">✓</span></li>
+          <li class="cq " style="--i:4"><span class="cq-m" aria-hidden="true">CIOB</span><span class="cq-t"><strong>CIOB Educator Pathway</strong><span>Member · Chartered Institute of Building</span></span><span class="cq-s">✓</span></li>
+          <li class="cq " style="--i:5"><span class="cq-m" aria-hidden="true">CSCS</span><span class="cq-t"><strong>CSCS White Card</strong><span>Academically Qualified Person</span></span><span class="cq-s">✓</span></li>
+        </ul>
+        <div class="cq-lbl">Working towards</div>
+        <ul class="cq-list">
+          <li class="cq cq--wip" style="--i:6"><span class="cq-m" aria-hidden="true">FHEA</span><span class="cq-t"><strong>FHEA</strong><span>Fellowship in Higher Education Teaching &amp; Learning</span></span><span class="cq-s">In progress</span></li>
+        </ul>
+        <a class="creds-more" href="#skills">Skills and all memberships <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
